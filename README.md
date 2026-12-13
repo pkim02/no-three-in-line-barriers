@@ -1,10 +1,41 @@
-# Three deletions before the first new point
+# No three in line · The smallest square that forces a loss of three
+
+You have 19 points on a 10 × 10 grid. No three may lie on a straight line. Add or remove one point per move, keeping every position legal. **Can you reach 20 without ever dropping below 17?**
+
+For exactly **16 of the 690,236** legal 19-point positions, the answer is **no**. They are the rotations and reflections of the two patterns below. A loss of three is necessary and sufficient in each case. On **every smaller square**, a temporary loss of two always suffices to reach a maximum from any legal start.
+
+[Read the illustrated proof](docs/smallest-square.pdf) · [View the proof in Markdown](docs/ten.md) · [Download the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/explore.html) · [Check the Lean theorem](FullSquare10.lean)
+
+![The two 19-point starts, each with the only three extra sites that can be used while keeping at least 17 points.](docs/ten.svg)
+
+In A, remove $(7,0)$ and $(8,0)$ and add $(7,3)$. That lets you place a new point. Yet even after arbitrarily many moves at floor 17, the original start is the only reachable 19-point position. There are just 362 reachable positions in all. Lower the floor to 16 and a 17-move path reaches 20. From B the corresponding counts are 412 positions and 15 moves. Both routes are shortest among paths to **any** maximum.
+
+## How to check it
+
+Save [check10.py](check10.py) and run it with Python 3.10 or later. It contains all the data for A and uses no external packages. The first command checks the 362 positions and the successful walk. The second also enumerates all 1,135 possible maximum endpoints.
+
+```sh
+python3 check10.py
+python3 check10.py --shortest
+```
+
+For the interactive proof, save [explore.html](explore.html) locally and open it in a browser. Inspect blocking lines, replay both paths, or try your own moves. The page also includes the examples on 17, 57 and 75.
+
+[FullSquare10.lean](FullSquare10.lean) proves the exact path deficit and first-insertion cost for A with Lean 4.36.0. The [smaller-square exclusion and the 19-point classification](docs/ten.md) are separate computational proofs. Two enumerations agree on the candidate lists, and an independent checker replays every move. The last two commands below compile C++20 programs with GCC or Clang. Allow several minutes for side 9.
+
+```sh
+lean FullSquare10.lean
+python3 minimality.py
+python3 classify19.py
+```
+
+## When even the first insertion costs three
 
 Place 32 points on a 17 × 17 square. No straight line may contain three of them. You can add or remove **one point per move** and use any site on the square. Can you reach 34 without ever falling below 30?
 
 **For the starting position below, no.** Every route to even 33 must pass through 29 or fewer. A legal 34-move path reaches 34 with a low of 29. The minimum temporary loss is exactly three.
 
-[Read the five-page proof](docs/three-steps-back.pdf) · [Download the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/explore.html) · [Check the Lean theorem](FullSquare17.lean)
+[Read the five-page proof](docs/three-steps-back.pdf) · [Check the Lean theorem](FullSquare17.lean)
 
 ![An empty site at (2, 2) is blocked by three disjoint pairs. A plot tracks the point count over the 34 moves.](docs/example.svg)
 
@@ -12,15 +43,11 @@ This answers questions 1 and 2 in §10 of [Athanor Lab's paper on reconfiguratio
 
 **Prior work.** [Paper 102, §§3 and 5](https://rstation.ai/problems/no_three_in_line/papers/102) reports measurements that may already include a submaximum configuration with this local blocking property. [See the evidence and its limits](docs/sources.md). We give explicit certificates and make no claim of being first.
 
-## Check it in seconds
-
-Save [check17.py](check17.py) and run it with Python 3. It includes all the coordinates and moves, uses integer arithmetic, and needs no packages or network access.
+The self-contained [Python check for side 17](check17.py) takes only a few seconds.
 
 ```sh
 python3 check17.py
 ```
-
-To explore the geometry, save [explore.html](explore.html) locally and open it in a browser. **Inspect** any empty site to see its blocking pairs. **Replay** steps through the path. **Try it** checks your own moves. The page also includes examples on 57 × 57 and 75 × 75.
 
 ## Why every detour fails at 30
 
@@ -40,7 +67,7 @@ Consider the **first** insertion of a point outside $S$, however long the preced
 
 Conversely, the [34 moves](data/moves17.csv) reach [this 34-point board](data/finish17.csv) without going below 29. Two points in each of 17 rows is the upper bound. The endpoints share 16 points, so at least 16 removals and 18 additions are necessary **between these two endpoints**. The path attains both the required floor and that move count.
 
-## Formal verification
+## Formal verification on side 17
 
 With [Lean](https://lean-lang.org/) 4.36.0, run the following from this directory.
 
@@ -56,6 +83,7 @@ The first move can seriously underestimate the cost of a whole path. On the 57 �
 
 | Square and starting set | Start | Cheapest first insertion | Destination | Every path visits |
 | --- | ---: | ---: | --- | ---: |
+| [10 A](data/start10.csv) and [10 B](data/start10b.csv) | 19 | 2 | 20 | ≤ 16 |
 | [17](data/start17.csv) | 32 | 3 | 33 or 34 | ≤ 29 |
 | [57](data/start57.csv) | 112 | 4 | 113 or 114 | ≤ 104 |
 | [75 A](data/start75a.csv) | 144 | 3 | 145 or more | ≤ 137 |
@@ -75,6 +103,6 @@ The replay uses Python 3.9+, a C++17 compiler (GCC or Clang), and POSIX `sort`. 
 
 ## Scope and credit
 
-These are finite reconfiguration results. They leave the smallest possible example for a loss of three, the existence of unbounded losses on full squares, and the [75 × 75 maximum](https://leapsinbounds.org/constants/no-three-in-line-75/) unresolved. In particular, the 75 × 75 results concern paths out of specified starts and do not provide a 149-point set.
+These are finite reconfiguration results. They leave the existence of unbounded losses on full squares and the [75 × 75 maximum](https://leapsinbounds.org/constants/no-three-in-line-75/) unresolved. In particular, the 75 × 75 results concern paths out of specified starts and do not provide a 149-point set.
 
 See [sources, exact configuration identifiers and prior work](docs/sources.md). This is an AI-assisted computational research note. The results have not been peer reviewed.

@@ -60,11 +60,20 @@ def main():
     # The explorer contains its own copy so it works directly from disk.
     html = (ROOT / 'explore.html').read_text()
     packaged = json.loads(re.search(r'^const data=(.*);$', html, re.M)[1])
-    steps = json.loads(re.search(r'^const route=(.*);$', html, re.M)[1])
+    steps = json.loads(re.search(r'^const route17=(.*);$', html, re.M)[1])
     with board('moves17').open(newline='') as f:
         require(steps == [[r['move'], int(r['x']), int(r['y'])]
                           for r in csv.DictReader(f)], 'viewer route')
-    layouts = dict(s17='start17', m17='finish17', a17='other17',
+    ten = json.loads(re.search(r'^const ten=(.*);$', html, re.M)[1])
+    for alias, tag in [('s10', '10'), ('b10', '10b')]:
+        with board('moves' + tag).open(newline='') as f:
+            require(ten[alias] == [[r['move'], int(r['x']), int(r['y'])]
+                                   for r in csv.DictReader(f)], 'viewer path on 10')
+        path = check(10, board('start' + tag), board('finish' + tag),
+                     board('moves' + tag), 16)
+        require(len(path) - 1 == len(path[0] ^ path[-1]), 'no detour')
+    layouts = dict(s10='start10', m10='finish10', b10='start10b', c10='finish10b',
+                   s17='start17', m17='finish17', a17='other17',
                    s57='start57', m57='finish57', s75='from76-1', b75='from76-2',
                    c75='from74-1', d75='from74-2', e75='start75b',
                    f75='larger75a', g75='start75a')
@@ -73,7 +82,7 @@ def main():
         n = int(alias[1:])
         entry = packaged[alias]
         require(entry['n'] == n and list(map(tuple, entry['p'])) == read(board(key), n), key)
-    print('PASS coordinates, pairs, route, 75 B peer and 12 interactive layouts')
+    print('PASS coordinates, pairs, route, 75 B peer and 16 interactive layouts')
 
 
 if __name__ == '__main__':

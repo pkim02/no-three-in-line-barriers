@@ -1,0 +1,7 @@
+Blocking pairs per empty site {2: 2, 3: 32, 4: 24, 5: 18, 6: 5}
+Boards reachable at floor 17 {17: 332, 18: 29, 19: 1}
+Only new sites [(7, 3), (8, 9), (9, 4)]
+Successful walk 19 18 17 16 17 18 19 18 19 18 17 18 17 18 17 18 19 20
+PASS cheapest insertion 2, exact path deficit 3
+Maximum boards by overlap {0: 13, 1: 76, 2: 165, 3: 233, 4: 247, 5: 206, 6: 120, 7: 51, 8: 17, 9: 4, 10: 2, 11: 1}
+PASS all 1135 maximum boards checked, shortest route to any maximum has 17 moves

@@ -72,6 +72,8 @@ Each emitted line consists of $|A|$ followed by the sorted zero-based indices $x
 
 ## Which parts are formal?
 
+The [proof for side 10](ten.md) gives a second method using a set of 22 allowed sites. [FullSquare10.lean](../FullSquare10.lean) proves the claims about A, including the existence of a 17-move route. The shortest distances, side-length minimality and complete 19-point classification use separate computations.
+
 [FullSquare17.lean](../FullSquare17.lean) is self-contained. `Path` permits nested consecutive sets and proves the lower bound. `Walk` counts genuine one-point changes and witnesses the upper bound. The obstruction uses explicit disjoint-pair hints at all empty sites. Lean checks the hints, the route and the row bound.
 
 [Barrier57.lean](../formal/Barrier57.lean) and [Barrier75.lean](../formal/Barrier75.lean) are optional checks of the first-insertion bounds only, respectively four and three for 57 and 75 A. These two files use `native_decide` for the finite predicates and rely on Lean's compiler. The stronger bounds in the table above are computational proofs with the C++ programs.

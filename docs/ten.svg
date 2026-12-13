@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="title description">
+<title id="title">The two exceptional 19-point positions on the full 10 by 10 square</title>
+<desc id="description">Teal circles mark the 19 occupied sites. The three hollow circles are all the new sites that can be used while keeping at least 17 points. Neither start can reach 20 until the minimum is lowered to 16.</desc>
+<rect width="1000" height="410" rx="12" fill="#F3F7F6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="67" y="47" font-size="24" fill="#066B63" text-anchor="start" font-weight="700">A</text>
+<text x="326" y="46" font-size="16" fill="#405C65" text-anchor="end" font-weight="400">362 reachable boards</text>
+<rect x="70" y="83" width="252" height="252" fill="white"/>
+<path d="M70 83v252 M70 83h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="70" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">0</text>
+<text x="47" y="88" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">9</text>
+<path d="M98 83v252 M70 111h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="98" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">1</text>
+<text x="47" y="116" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">8</text>
+<path d="M126 83v252 M70 139h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="126" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">2</text>
+<text x="47" y="144" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">7</text>
+<path d="M154 83v252 M70 167h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="154" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">3</text>
+<text x="47" y="172" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">6</text>
+<path d="M182 83v252 M70 195h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="182" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">4</text>
+<text x="47" y="200" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">5</text>
+<path d="M210 83v252 M70 223h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="210" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">5</text>
+<text x="47" y="228" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">4</text>
+<path d="M238 83v252 M70 251h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="238" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">6</text>
+<text x="47" y="256" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">3</text>
+<path d="M266 83v252 M70 279h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="266" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">7</text>
+<text x="47" y="284" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">2</text>
+<path d="M294 83v252 M70 307h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="294" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">8</text>
+<text x="47" y="312" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">1</text>
+<path d="M322 83v252 M70 335h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="322" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">9</text>
+<text x="47" y="340" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">0</text>
+<circle cx="266" cy="335" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="294" cy="335" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="70" cy="307" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="154" cy="307" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="126" cy="279" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="182" cy="279" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="322" cy="251" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="210" cy="223" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="294" cy="223" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="126" cy="195" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="238" cy="195" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="70" cy="167" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="322" cy="167" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="98" cy="139" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="182" cy="139" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="98" cy="111" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="238" cy="111" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="210" cy="83" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="266" cy="83" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="266" cy="251" r="7" fill="white" stroke="#A54021" stroke-width="2.8"/>
+<circle cx="294" cy="83" r="7" fill="white" stroke="#A54021" stroke-width="2.8"/>
+<circle cx="322" cy="223" r="7" fill="white" stroke="#A54021" stroke-width="2.8"/>
+<text x="402" y="47" font-size="24" fill="#066B63" text-anchor="start" font-weight="700">B</text>
+<text x="661" y="46" font-size="16" fill="#405C65" text-anchor="end" font-weight="400">412 reachable boards</text>
+<rect x="405" y="83" width="252" height="252" fill="white"/>
+<path d="M405 83v252 M405 83h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="405" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">0</text>
+<text x="382" y="88" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">9</text>
+<path d="M433 83v252 M405 111h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="433" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">1</text>
+<text x="382" y="116" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">8</text>
+<path d="M461 83v252 M405 139h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="461" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">2</text>
+<text x="382" y="144" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">7</text>
+<path d="M489 83v252 M405 167h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="489" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">3</text>
+<text x="382" y="172" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">6</text>
+<path d="M517 83v252 M405 195h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="517" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">4</text>
+<text x="382" y="200" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">5</text>
+<path d="M545 83v252 M405 223h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="545" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">5</text>
+<text x="382" y="228" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">4</text>
+<path d="M573 83v252 M405 251h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="573" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">6</text>
+<text x="382" y="256" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">3</text>
+<path d="M601 83v252 M405 279h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="601" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">7</text>
+<text x="382" y="284" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">2</text>
+<path d="M629 83v252 M405 307h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="629" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">8</text>
+<text x="382" y="312" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">1</text>
+<path d="M657 83v252 M405 335h252" stroke="#C3D8D5" stroke-width="1.2"/>
+<text x="657" y="365" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">9</text>
+<text x="382" y="340" font-size="14" fill="#405C65" text-anchor="middle" font-weight="400">0</text>
+<circle cx="405" cy="335" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="657" cy="335" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="433" cy="307" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="517" cy="307" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="489" cy="279" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="573" cy="279" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="601" cy="251" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="461" cy="223" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="657" cy="223" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="433" cy="195" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="601" cy="195" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="461" cy="167" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="629" cy="167" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="545" cy="139" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="629" cy="139" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="489" cy="111" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="545" cy="111" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="405" cy="83" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="573" cy="83" r="6.7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<circle cx="517" cy="139" r="7" fill="white" stroke="#A54021" stroke-width="2.8"/>
+<circle cx="629" cy="83" r="7" fill="white" stroke="#A54021" stroke-width="2.8"/>
+<circle cx="657" cy="307" r="7" fill="white" stroke="#A54021" stroke-width="2.8"/>
+<path d="M705 36v338" stroke="#C3D8D5" stroke-width="1.5"/>
+<text x="742" y="76" font-size="23" fill="#132C39" text-anchor="start" font-weight="700">Keep at least 17</text>
+<text x="742" y="105" font-size="19" fill="#405C65" text-anchor="start" font-weight="400">points at every step.</text>
+<circle cx="752" cy="152" r="7" fill="#066B63" stroke="#066B63" stroke-width="0"/>
+<text x="774" y="158" font-size="18" fill="#132C39" text-anchor="start" font-weight="400">19 starting sites</text>
+<circle cx="752" cy="194" r="7" fill="white" stroke="#A54021" stroke-width="2.8"/>
+<text x="774" y="200" font-size="18" fill="#132C39" text-anchor="start" font-weight="400">3 usable new sites</text>
+<path d="M742 239h215" stroke="#C3D8D5" stroke-width="1.5"/>
+<text x="742" y="285" font-size="22" fill="#132C39" text-anchor="start" font-weight="700">To reach 20,</text>
+<text x="742" y="316" font-size="22" fill="#132C39" text-anchor="start" font-weight="700">both must first</text>
+<text x="742" y="347" font-size="22" fill="#A54021" text-anchor="start" font-weight="700">drop to 16.</text>
+</g>
+</svg>
