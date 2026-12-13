@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="512" viewBox="0 0 1080 512" role="img" aria-labelledby="title desc">
+<title id="title">Three blockers on the 17 by 17 square</title>
+<desc id="desc">The empty site at (2,2) is blocked by three disjoint pairs on a row, a column and an oblique line. A graph shows a legal route from 32 points down to 29 and up to 34.</desc>
+<rect x="0" y="0" width="1080" height="512" rx="16" fill="#eef3fa"/>
+<rect x="14" y="14" width="484" height="484" rx="12" fill="#19459d"/>
+<line x1="58" y1="54" x2="58" y2="454" stroke="#7196d6" stroke-width="1"/>
+<line x1="58" y1="454" x2="458" y2="454" stroke="#7196d6" stroke-width="1"/>
+<text x="58" y="480" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<text x="37" y="459" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<line x1="83" y1="54" x2="83" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="429" x2="458" y2="429" stroke="#4266ab" stroke-width="1"/>
+<line x1="108" y1="54" x2="108" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="404" x2="458" y2="404" stroke="#4266ab" stroke-width="1"/>
+<line x1="133" y1="54" x2="133" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="379" x2="458" y2="379" stroke="#4266ab" stroke-width="1"/>
+<line x1="158" y1="54" x2="158" y2="454" stroke="#7196d6" stroke-width="1"/>
+<line x1="58" y1="354" x2="458" y2="354" stroke="#7196d6" stroke-width="1"/>
+<text x="158" y="480" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">4</text>
+<text x="37" y="359" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">4</text>
+<line x1="183" y1="54" x2="183" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="329" x2="458" y2="329" stroke="#4266ab" stroke-width="1"/>
+<line x1="208" y1="54" x2="208" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="304" x2="458" y2="304" stroke="#4266ab" stroke-width="1"/>
+<line x1="233" y1="54" x2="233" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="279" x2="458" y2="279" stroke="#4266ab" stroke-width="1"/>
+<line x1="258" y1="54" x2="258" y2="454" stroke="#7196d6" stroke-width="1"/>
+<line x1="58" y1="254" x2="458" y2="254" stroke="#7196d6" stroke-width="1"/>
+<text x="258" y="480" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">8</text>
+<text x="37" y="259" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">8</text>
+<line x1="283" y1="54" x2="283" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="229" x2="458" y2="229" stroke="#4266ab" stroke-width="1"/>
+<line x1="308" y1="54" x2="308" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="204" x2="458" y2="204" stroke="#4266ab" stroke-width="1"/>
+<line x1="333" y1="54" x2="333" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="179" x2="458" y2="179" stroke="#4266ab" stroke-width="1"/>
+<line x1="358" y1="54" x2="358" y2="454" stroke="#7196d6" stroke-width="1"/>
+<line x1="58" y1="154" x2="458" y2="154" stroke="#7196d6" stroke-width="1"/>
+<text x="358" y="480" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">12</text>
+<text x="37" y="159" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">12</text>
+<line x1="383" y1="54" x2="383" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="129" x2="458" y2="129" stroke="#4266ab" stroke-width="1"/>
+<line x1="408" y1="54" x2="408" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="104" x2="458" y2="104" stroke="#4266ab" stroke-width="1"/>
+<line x1="433" y1="54" x2="433" y2="454" stroke="#4266ab" stroke-width="1"/>
+<line x1="58" y1="79" x2="458" y2="79" stroke="#4266ab" stroke-width="1"/>
+<line x1="458" y1="54" x2="458" y2="454" stroke="#7196d6" stroke-width="1"/>
+<line x1="58" y1="54" x2="458" y2="54" stroke="#7196d6" stroke-width="1"/>
+<text x="458" y="480" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">16</text>
+<text x="37" y="59" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="14" text-anchor="middle">16</text>
+<line x1="83" y1="404" x2="158" y2="404" stroke="#ffd257" stroke-width="3.0"/>
+<line x1="108" y1="404" x2="108" y2="104" stroke="#57e4dc" stroke-width="3.0"/>
+<line x1="108" y1="404" x2="333" y2="329" stroke="#ffa591" stroke-width="3.0"/>
+<circle cx="208" cy="454" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="233" cy="454" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="283" cy="429" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="383" cy="429" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="83" cy="404" r="7.4" fill="#ffd257" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="158" cy="404" r="7.4" fill="#ffd257" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="183" cy="379" r="7.4" fill="#ffa591" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="258" cy="379" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="183" cy="354" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="383" cy="354" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="333" cy="329" r="7.4" fill="#ffa591" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="358" cy="329" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="83" cy="304" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="433" cy="304" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="133" cy="279" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="433" cy="279" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="58" cy="254" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="358" cy="254" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="58" cy="229" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="408" cy="229" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="133" cy="204" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="158" cy="204" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="108" cy="179" r="7.4" fill="#57e4dc" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="308" cy="179" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="233" cy="154" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="308" cy="154" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="333" cy="129" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="408" cy="129" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="108" cy="104" r="7.4" fill="#57e4dc" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="208" cy="104" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="258" cy="79" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="283" cy="79" r="6.15" fill="#ffffff" stroke="#19459d" stroke-width="1.3"/>
+<circle cx="108" cy="404" r="9" fill="#19459d" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="108" cy="404" r="3.5" fill="#ffd257" stroke="none" stroke-width="0"/>
+<text x="538" y="61" fill="#19459d" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20" text-anchor="start">A 17 × 17 full square</text>
+<text x="538" y="114" fill="#102442" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="36" text-anchor="start">Why (2, 2) is blocked</text>
+<line x1="547" y1="160" x2="578" y2="160" stroke="#102442" stroke-width="5.5"/>
+<line x1="547" y1="160" x2="578" y2="160" stroke="#ffd257" stroke-width="4"/>
+<circle cx="547" cy="160" r="6" fill="#ffd257" stroke="#102442" stroke-width="1.1"/>
+<circle cx="578" cy="160" r="6" fill="#ffd257" stroke="#102442" stroke-width="1.1"/>
+<text x="603" y="166" fill="#102442" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="18" text-anchor="start">(1, 2)   (4, 2)</text>
+<text x="1030" y="166" fill="#405874" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">Row</text>
+<line x1="547" y1="201" x2="578" y2="201" stroke="#102442" stroke-width="5.5"/>
+<line x1="547" y1="201" x2="578" y2="201" stroke="#57e4dc" stroke-width="4"/>
+<circle cx="547" cy="201" r="6" fill="#57e4dc" stroke="#102442" stroke-width="1.1"/>
+<circle cx="578" cy="201" r="6" fill="#57e4dc" stroke="#102442" stroke-width="1.1"/>
+<text x="603" y="207" fill="#102442" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="18" text-anchor="start">(2, 11)   (2, 14)</text>
+<text x="1030" y="207" fill="#405874" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">Column</text>
+<line x1="547" y1="242" x2="578" y2="242" stroke="#102442" stroke-width="5.5"/>
+<line x1="547" y1="242" x2="578" y2="242" stroke="#ffa591" stroke-width="4"/>
+<circle cx="547" cy="242" r="6" fill="#ffa591" stroke="#102442" stroke-width="1.1"/>
+<circle cx="578" cy="242" r="6" fill="#ffa591" stroke="#102442" stroke-width="1.1"/>
+<text x="603" y="248" fill="#102442" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="18" text-anchor="start">(5, 3)   (11, 5)</text>
+<text x="1030" y="248" fill="#405874" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">Oblique</text>
+<text x="538" y="302" fill="#102442" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="22" text-anchor="start">Point count along a legal path</text>
+<text x="563" y="441" fill="#405874" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="16" text-anchor="end">29</text>
+<line x1="583" y1="435" x2="1025" y2="435" stroke="#c0cfe3" stroke-width="1.3"/>
+<text x="563" y="384" fill="#405874" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="16" text-anchor="end">32</text>
+<line x1="583" y1="378" x2="1025" y2="378" stroke="#c0cfe3" stroke-width="1.3"/>
+<text x="563" y="346" fill="#405874" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="16" text-anchor="end">34</text>
+<line x1="583" y1="340" x2="1025" y2="340" stroke="#c0cfe3" stroke-width="1.3"/>
+<line x1="583" y1="378" x2="596" y2="397" stroke="#19459d" stroke-width="3"/>
+<line x1="596" y1="397" x2="609" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="609" y1="416" x2="622" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="622" y1="435" x2="635" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="635" y1="416" x2="648" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="648" y1="435" x2="661" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="661" y1="416" x2="674" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="674" y1="435" x2="687" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="687" y1="416" x2="700" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="700" y1="435" x2="713" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="713" y1="416" x2="726" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="726" y1="435" x2="739" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="739" y1="416" x2="752" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="752" y1="435" x2="765" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="765" y1="416" x2="778" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="778" y1="435" x2="791" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="791" y1="416" x2="804" y2="435" stroke="#19459d" stroke-width="3"/>
+<line x1="804" y1="435" x2="817" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="817" y1="416" x2="830" y2="397" stroke="#19459d" stroke-width="3"/>
+<line x1="830" y1="397" x2="843" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="843" y1="416" x2="856" y2="397" stroke="#19459d" stroke-width="3"/>
+<line x1="856" y1="397" x2="869" y2="378" stroke="#19459d" stroke-width="3"/>
+<line x1="869" y1="378" x2="882" y2="397" stroke="#19459d" stroke-width="3"/>
+<line x1="882" y1="397" x2="895" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="895" y1="416" x2="908" y2="397" stroke="#19459d" stroke-width="3"/>
+<line x1="908" y1="397" x2="921" y2="416" stroke="#19459d" stroke-width="3"/>
+<line x1="921" y1="416" x2="934" y2="397" stroke="#19459d" stroke-width="3"/>
+<line x1="934" y1="397" x2="947" y2="378" stroke="#19459d" stroke-width="3"/>
+<line x1="947" y1="378" x2="960" y2="397" stroke="#19459d" stroke-width="3"/>
+<line x1="960" y1="397" x2="973" y2="378" stroke="#19459d" stroke-width="3"/>
+<line x1="973" y1="378" x2="986" y2="359" stroke="#19459d" stroke-width="3"/>
+<line x1="986" y1="359" x2="999" y2="378" stroke="#19459d" stroke-width="3"/>
+<line x1="999" y1="378" x2="1012" y2="359" stroke="#19459d" stroke-width="3"/>
+<line x1="1012" y1="359" x2="1025" y2="340" stroke="#19459d" stroke-width="3"/>
+<circle cx="583" cy="378" r="4.8" fill="#19459d" stroke="#102442" stroke-width="1"/>
+<circle cx="622" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="648" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="674" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="700" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="726" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="752" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="778" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="804" cy="435" r="4.8" fill="#ffd257" stroke="#102442" stroke-width="1"/>
+<circle cx="1025" cy="340" r="4.8" fill="#19459d" stroke="#102442" stroke-width="1"/>
+<text x="583" y="471" fill="#405874" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="16" text-anchor="middle">Start</text>
+<text x="804" y="471" fill="#405874" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="16" text-anchor="middle">Move 17</text>
+<text x="1025" y="471" fill="#405874" font-family="Menlo,Consolas,monospace" font-weight="400" font-size="16" text-anchor="middle">End</text>
+</svg>

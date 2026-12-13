@@ -1,0 +1,32 @@
+n 3 caps 230
+n 4 caps 4812
+PASS projection cases 84 per program
+Replaying start57
+doors n=57 old=112 slack=7 min=105 peak=18 states=176454 probes=240839042 tests=2842788 examined=2606131 calls=7914566 equalOrLarger=0 larger=0 sec=4.01124 status=EXHAUSTED
+reservoir n=57 old=112 slack=7 min=105 peak=18 states=176454 probes=495136900 tested=13695274 calls=22693855 equalOrLarger=0 larger=0 sec=10.2527 status=EXHAUSTED
+MATCH start57 72c0fce4a6c881607afc825957c7ba7ec6132576eef5cb23e7bd215c6c4762d0
+Replaying start75a
+doors n=75 old=144 slack=6 min=138 peak=15 states=238779 probes=394944095 tests=2884664 examined=2544384 calls=6140348 equalOrLarger=0 larger=0 sec=4.80643 status=EXHAUSTED
+reservoir n=75 old=144 slack=6 min=138 peak=15 states=238779 probes=1115244308 tested=11755701 calls=19462640 equalOrLarger=0 larger=0 sec=10.2896 status=EXHAUSTED
+MATCH start75a a6da60dd6f4c63cf43021b923e1fb6f0e6fabba983a59bf3612cf74ecde64469
+Replaying from74-1
+doors n=75 old=148 slack=6 min=142 peak=10 states=27705 probes=50488767 tests=179694 examined=141665 calls=257391 equalOrLarger=0 larger=0 sec=0.379926 status=EXHAUSTED
+reservoir n=75 old=148 slack=6 min=142 peak=10 states=27705 probes=93427035 tested=541538 calls=990494 equalOrLarger=0 larger=0 sec=0.350644 status=EXHAUSTED
+MATCH from74-1 20b0896f316191f6e85c4f8a5e1c098300960f23f5dda6e3942fb790c9b57e2f
+Replaying from74-2
+doors n=75 old=148 slack=6 min=142 peak=11 states=61391 probes=112325369 tests=516373 examined=421322 calls=747356 equalOrLarger=0 larger=0 sec=0.920696 status=EXHAUSTED
+reservoir n=75 old=148 slack=6 min=142 peak=11 states=61391 probes=223822565 tested=1631003 calls=2726622 equalOrLarger=0 larger=0 sec=1.16822 status=EXHAUSTED
+MATCH from74-2 3d98c7618d9baed7b94a1c6290cf08d0ef8d333e2d81739d54750a72d7dcf1ce
+Replaying from76-2
+doors n=75 old=148 slack=6 min=142 peak=10 states=60029 probes=116323598 tests=475568 examined=392758 calls=652385 equalOrLarger=0 larger=0 sec=0.961334 status=EXHAUSTED
+reservoir n=75 old=148 slack=6 min=142 peak=10 states=60029 probes=217546190 tested=1423781 calls=2475571 equalOrLarger=0 larger=0 sec=0.97192 status=EXHAUSTED
+MATCH from76-2 3ca2925cbc31d72e31ba592a4b04bcc661613ac1362aad19f80534f117fcdb61
+Replaying from76-1
+doors n=75 old=148 slack=6 min=142 peak=17 states=292532 probes=571877472 tests=3472735 examined=2981850 calls=6389825 equalOrLarger=0 larger=0 sec=6.46714 status=EXHAUSTED
+reservoir n=75 old=148 slack=6 min=142 peak=17 states=292532 probes=1361417913 tested=19291324 calls=32182914 equalOrLarger=0 larger=0 sec=16.9094 status=EXHAUSTED
+MATCH from76-1 dd394ce535b88f706bd1b05053acd0296f25fa337da7ba79fc4cc07df1059ec6
+Replaying start75b
+doors n=75 old=146 slack=6 min=140 peak=24 states=664551 probes=1220269358 tests=8298414 examined=7276369 calls=21451333 equalOrLarger=1 larger=0 sec=27.8812 status=EXHAUSTED
+reservoir n=75 old=146 slack=6 min=140 peak=24 states=664551 probes=3191547713 tested=52149328 calls=82293976 equalOrLarger=1 larger=0 sec=83.9762 status=EXHAUSTED
+MATCH start75b 8eb3975072f11cb146bedfa7374ad6e64046042b12a7d0f47c3b6225fe6aec01
+PASS all

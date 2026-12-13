@@ -1,0 +1,14 @@
+PASS n=17 start=32 larger=34 empty=257 beta=3
+counts: 3:31 4:64 5:90 6:44 7:20 8:8
+PASS side=17 start=32 larger=34 rows=257 minimum=3
+PASS n=57 start=112 larger=114 empty=3137 beta=4
+counts: 4:72 5:157 6:354 7:556 8:558 9:598 10:362 11:228 12:132 13:76 14:28 15:8 16:8
+PASS side=57 start=112 larger=114 rows=3137 minimum=4
+PASS n=75 start=144 larger=146 empty=5481 beta=3
+counts: 3:28 4:132 5:364 6:616 7:968 8:952 9:888 10:672 11:376 12:284 13:104 14:56 15:16 16:12 17:8 19:4 72:1
+PASS side=75 start=144 larger=146 rows=5481 minimum=3
+PASS n=75 start=146 larger=148 empty=5479 beta=2
+counts: 2:4 3:13 4:124 5:287 6:490 7:672 8:865 9:867 10:763 11:531 12:433 13:229 14:122 15:60 16:10 17:8 73:1
+PASS side=75 start=146 larger=148 rows=5479 minimum=2
+PASS grid=17 initial=32 final=34 steps=34 floor=29 loss=3 tripleChecks=151113
+PASS coordinates, pairs, route, 75 B peer and 12 interactive layouts

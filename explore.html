@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>No three in line · An interactive proof</title>
+<style>:root{--ink:#102442;--blue:#19459d;--white:#fbfdff;--ice:#edf2fa;--yellow:#ffd257;--mint:#57e4dc;
+--dim:color-mix(in srgb,var(--ink),var(--ice) 30%);--hair:color-mix(in srgb,var(--ink),var(--ice) 84%);
+--head:"Avenir Next",Avenir,"Trebuchet MS",sans-serif;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--mono:"SF Mono",Menlo,Consolas,monospace;font-family:var(--ui);color:var(--ink);background:var(--ice);font-synthesis:none}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button,a,select,input{touch-action:manipulation}button{font-weight:560;line-height:1.28}
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button:hover:not(:disabled),a{color:var(--blue)}button:disabled{opacity:.36;cursor:default}
+[hidden]{display:none!important}
+.sr{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.icon{width:1.23em;height:1.23em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;vertical-align:-.25em;pointer-events:none}
+.width{width:min(calc(100% - 86px),1224px);margin:auto}
+header{background:var(--white);border-bottom:1px solid var(--hair)}
+header>.width{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:77px}
+.brand{display:flex;align-items:center;gap:12px;font:700 21px/1 var(--head);letter-spacing:-.75px}
+#grids{display:flex;background:var(--ice);border-radius:10px;padding:4px;gap:3px}
+#grids button{font:600 14px var(--head);letter-spacing:-.45px;padding:8px 19px;border-radius:7px;color:var(--dim)}
+#grids button[aria-pressed=true]{background:var(--blue);color:var(--white);box-shadow:0 2px 5px #10244220}
+#grids button:not([aria-pressed=true]):hover{background:var(--white)}
+.plain,.small,.verify{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+#how{justify-self:end;font-size:14px}
+main.width{display:grid;grid-template-columns:minmax(0,1.31fr) minmax(346px,1fr);grid-template-rows:auto 1fr;grid-template-areas:"graphic intro" "graphic interact";column-gap:clamp(44px,6vw,94px);padding:clamp(22px,3.3vh,43px) 0 24px;align-items:start}
+.graphic{grid-area:graphic;min-width:0;width:100%;max-width:max(510px,calc(100svh - 202px));justify-self:end}
+.toptools,.foot,.tools,.chooser,.over,.readout,.steps,.bottomArea,.conclusion,.utility{display:flex;align-items:center}
+.toptools,.foot,.readout,.bottomArea,.utility{justify-content:space-between}
+.toptools{margin-bottom:13px;height:31px;gap:6px}.tools{gap:16px;font-size:13px}.small{font-size:13px;letter-spacing:-.16px;white-space:nowrap}
+.small[aria-pressed=true]{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+.chooser{position:relative;min-width:0}.chooser .icon{right:1px;position:absolute;top:50%;transform:translateY(-50%);width:18px}
+select{appearance:none;-webkit-appearance:none;font:600 15px var(--head);text-overflow:ellipsis;letter-spacing:-.35px;width:100%;max-width:248px;padding:6px 26px 6px 0;line-height:1.4}
+.field{width:100%;aspect-ratio:1/1;background:var(--blue);border-radius:16px;position:relative;box-shadow:0 5px 14px #10244210,inset 0 0 0 1px #10244216}
+#board{display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation;border-radius:16px;outline-offset:1px}
+#zoom{pointer-events:none;position:absolute;left:16px;top:16px;width:130px;aspect-ratio:1/1;border:2px solid var(--white);background:var(--blue);border-radius:50%;overflow:hidden;box-shadow:0 2px 12px #10244280}
+#lens{width:100%;height:100%}
+.foot{margin-top:13px;justify-content:flex-start;gap:17px;color:var(--dim);font-size:13px;line-height:1.5}
+.points{display:flex;align-items:center;gap:7px;color:var(--ink)}.points i{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.foot b{font-weight:600}#coords{margin-left:auto;font:12px var(--mono);white-space:nowrap}
+.intro{grid-area:intro;padding-top:18px;max-width:490px}
+.over{font:650 11.5px var(--head);color:var(--blue);text-transform:uppercase;letter-spacing:1.35px;gap:11px}
+.dash{width:28px;height:1px;background:currentColor;opacity:.55}
+h1,h2{font-family:var(--head);font-weight:700;letter-spacing:-.063em}
+h1{font-size:clamp(41px,4.1vw,60px);line-height:1.035;margin:14px 0 16px}
+#lede{font-size:clamp(16px,1.34vw,18px);line-height:1.48;color:var(--dim);letter-spacing:-.3px;max-width:444px}
+.interact{grid-area:interact;width:100%;max-width:478px;min-width:0}
+#modes{display:flex;border-bottom:1px solid var(--hair);gap:32px;padding:0;margin:clamp(15px,3.5vh,36px) 0 22px}
+#modes button{position:relative;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:610;padding:8px 0 13px;color:var(--dim)}
+#modes button[aria-pressed=true],#modes button:hover{color:var(--blue)}
+#modes button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue);border-radius:3px}
+.play{width:14px;fill:currentColor;stroke:none}
+.readout{min-height:26px;font-weight:600;gap:10px;font-size:16px;letter-spacing:-.35px}
+.readout>b{font:600 13px var(--head);color:var(--dim);letter-spacing:0;text-align:right}
+#selected,#picked,#action{font-family:var(--mono);font-size:15px;letter-spacing:-.45px}
+#lines{margin:11px 0 13px;display:flex;flex-direction:column;gap:5px;max-height:149px;overflow:auto;scrollbar-width:thin}
+.pair{display:flex;align-items:center;gap:13px;border-radius:7px;padding:8px 13px;font:13px/1.38 var(--mono);width:100%;background:var(--white);border:1px solid transparent;text-align:left}
+.pair:hover,.pair[aria-pressed=true]{border-color:var(--blue)}
+.pair .sw{width:24px;height:3px;background:var(--tone);border-radius:4px;flex:none;position:relative;box-shadow:0 0 0 .5px #10244244}
+.sw:before,.sw:after{content:"";display:block;width:7px;height:7px;position:absolute;top:-2px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 .5px #10244244}
+.sw:after{right:0}.pair .dash{width:16px}
+.pair small{margin-left:auto;font:12.5px var(--ui);color:var(--dim)}
+.hint,.fine,.conclusion p{font-size:15px;line-height:1.46;color:var(--dim);letter-spacing:-.15px}
+.fine{font-size:13px;margin-top:19px}.bottomArea{gap:12px;flex-wrap:wrap;margin-top:14px}
+.linkbtn{font-size:13.5px;display:inline-flex;align-items:center;gap:7px;color:var(--blue)}
+.linkbtn span{font:18px var(--ui);line-height:1}
+.linkbtn:hover,.verify:hover,.plain:hover{text-decoration:underline;text-underline-offset:4px}
+.conclusion{border-top:1px solid var(--hair);margin-top:22px;padding-top:17px;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.conclusion p{font-size:14px;max-width:440px}.conclusion b{font-weight:640;color:var(--ink)}
+.verify{color:var(--blue);font-size:14px;margin:0}
+.utility{border-top:1px solid var(--hair);padding:17px 0 27px;color:var(--dim);font-size:13px;gap:15px}
+.utility button{font-size:13px;white-space:nowrap}
+#spark{margin:16px 0;position:relative;background:var(--white);border-radius:10px;padding:9px 12px 13px}
+#trace{display:block;width:100%;cursor:pointer}#scrub{display:block;accent-color:var(--blue);cursor:ew-resize;width:93%;margin:5px 0 0 auto}
+.steps{gap:8px;margin:16px 0}.steps button{background:var(--white);border:1px solid var(--hair);border-radius:9px;flex:1;min-height:44px;padding:0 8px;font-size:14px}
+#replay .steps button:not(.dark){font:21px var(--ui);min-width:42px;max-width:60px;flex-basis:16%}
+.steps button:hover:not(:disabled){border-color:var(--blue)}
+.steps button.dark{background:var(--blue);color:var(--white);border:1px solid var(--blue)}
+.steps button.dark:hover:not(:disabled){color:var(--white);background:var(--ink)}
+#edit .hint{margin-top:18px}
+dialog{border:none;border-radius:18px;background:var(--white);padding:0;max-height:86svh;max-width:min(95%,570px);color:var(--ink);box-shadow:0 18px 120px #10244238}
+dialog::backdrop{background:#10244265;backdrop-filter:blur(4px)}
+.inner{padding:22px 32px 30px}.inner .over{justify-content:space-between}
+#close{font:28px/1 var(--ui);width:36px;height:36px;border-radius:50%;background:var(--ice);color:var(--ink)}
+h2{font-size:32px;line-height:1.14;letter-spacing:-1.5px;margin:12px 0 18px}
+#copy p,#copy li{font-size:15px;line-height:1.53;margin:0 0 12px}
+#copy ul,#copy ol{padding-left:22px}
+#copy h3{font:650 16px var(--head);margin:20px 0 6px}
+#copy a{color:var(--blue);text-underline-offset:3px}
+#copy table{font-size:13px;width:100%;border-collapse:collapse;margin:16px 0}
+#copy td,#copy th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+#copy td:first-child,#copy th:first-child{text-align:left}
+@media(min-width:901px) and (max-height:820px){
+ header>.width{min-height:67px}main.width{padding-top:16px;column-gap:5.4vw}.intro{padding-top:6px}
+ h1{font-size:clamp(40px,3.55vw,50px);margin:9px 0 10px}#lede{font-size:16px}
+ #modes{margin:14px 0 15px}.conclusion{margin-top:16px;padding-top:13px;gap:8px}
+ .toptools{margin-bottom:9px}#lines{max-height:121px;margin:8px 0 9px}.field{border-radius:14px}
+ .graphic{max-width:max(495px,calc(100svh - 163px))}.hint{font-size:14.5px}
+}
+@media(max-width:1050px){.width{width:calc(100% - 52px)}main.width{column-gap:34px}}
+@media(max-width:900px){
+ .width{max-width:615px;width:calc(100% - 40px)}
+ header>.width{grid-template-columns:1fr auto;gap:14px;padding:15px 0 12px}
+ .brand{font-size:20px}.brand svg{width:31px;height:31px}
+ #grids{grid-row:2;grid-column:1/-1}#grids button{flex:1;padding:7px 9px}
+ #how{font-size:13px}
+ main.width{grid-template-columns:100%;grid-template-rows:auto auto auto;grid-template-areas:"intro" "graphic" "interact";padding-top:23px;gap:0}
+ .intro{padding-top:0;max-width:none}.over{font-size:10.5px}
+ .graphic{max-width:none;margin-top:12px}
+ h1{font-size:clamp(30px,7.5vw,40px);margin:8px 0 9px;line-height:1.09;letter-spacing:-.058em}h1 br{display:none}
+ #lede{font-size:15.5px;max-width:100%;line-height:1.4}
+ .toptools{margin-bottom:8px}.small{font-size:12px;min-height:36px}.tools{gap:13px}
+ select{font-size:14px;max-width:230px}
+ .interact{max-width:none}.foot{font-size:12px;gap:8px;margin-top:10px}
+ #modes{justify-content:flex-start;gap:27px;margin:18px 0}
+ #modes button{font-size:15px;padding-bottom:11px}
+ .conclusion p{max-width:none}.pair{min-height:40px}#lines{max-height:175px}
+ .utility{font-size:12px}.utility button{font-size:12px}
+}
+@media(max-width:480px){
+ .width{width:calc(100% - 32px)}.brand{font-size:18px;gap:7px}.brand svg{width:28px;height:28px}
+ #how{font-size:12px;gap:4px}.inner{padding:17px 21px}h2{font-size:27px}
+ .small span{display:none}.small{min-width:29px}.small .icon{width:17px;height:17px}
+ .foot{font-size:11.5px}#coords{font-size:11px}#zoom{width:111px}
+ #modes{margin-top:12px}.pair{font-size:12px;gap:9px}.pair small{font-size:11px}
+ .linkbtn{font-size:13px}
+}
+@media(max-width:355px){#how svg{display:none}.width{width:calc(100% - 24px)}#coords{display:none}.brand{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){button,a{transition:color .13s ease,background-color .13s ease,border-color .13s ease}}
+h1{letter-spacing:-.044em;text-wrap:balance}h2{letter-spacing:-.038em}
+#coords{white-space:pre}
+@media(max-width:480px){
+ h1{font-size:clamp(26px,7.4vw,33px)}
+ #copy table{font-size:12px}
+ #copy td,#copy th{padding:9px 3px}
+}
+@media(max-height:810px) and (min-width:901px){#spark{margin:10px 0;padding:3px 14px 10px}#trace{max-height:110px}}
+</style>
+</head>
+<body>
+<header><div class="width">
+ <div class="brand"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="var(--blue)"/><g fill="var(--white)"><circle cx="10" cy="11" r="3.3"/><circle cx="26" cy="11" r="3.3"/><circle cx="18" cy="25" r="3.3"/></g><path d="M8 25L26 11" stroke="var(--yellow)" stroke-width="1.7"/><circle cx="8" cy="25" r="3.3" fill="var(--yellow)"/></svg>No three in line</div>
+ <nav id="grids" aria-label="Grid size"><button data-grid="17" aria-pressed="true">17 × 17</button><button data-grid="57">57 × 57</button><button data-grid="75">75 × 75</button></nav>
+ <button class="plain" id="how"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c4-1 6 0 9 2v15c-3-2-6-3-9-2zM21 4c-4-1-6 0-9 2v15c3-2 6-3 9-2z"/></svg>Proof &amp; sources</button>
+</div></header>
+<main class="width" id="app">
+ <div class="intro">
+   <div class="over"><span id="kind">Exact result</span><span class="dash"></span><span id="dimension">17 × 17</span></div>
+   <h1 id="title">To reach 34,<br>first fall to 29.</h1>
+   <p id="lede"></p>
+ </div>
+ <div class="graphic">
+   <div class="toptools"><div class="chooser"><select id="boards" aria-label="Starting layout"></select><svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+   <div class="tools">
+     <button id="heat" class="small" aria-label="Show blocking counts as a heat map" title="Toggle blocking counts" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor" opacity=".4"/><rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Heat map</span></button>
+     <button id="download" class="small" aria-label="Save points as CSV" title="Save points as CSV"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>CSV</button>
+   </div></div>
+   <div id="field" class="field">
+     <canvas id="board" role="application" tabindex="0" aria-label="Interactive point grid. Use arrow keys to navigate and Enter to select."></canvas>
+     <div id="zoom" hidden><canvas id="lens"></canvas></div>
+   </div>
+   <div class="foot"><span class="points"><i></i><b id="count">32 points</b></span><span id="status"></span><span id="coords"></span></div>
+ </div>
+ <section class="interact">
+   <div id="modes" role="group" aria-label="Interaction">
+    <button data-mode="inspect" aria-pressed="true">Inspect</button>
+    <button data-mode="replay"><svg class="icon play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>Replay</button>
+    <button data-mode="edit">Try it</button>
+   </div>
+   <div id="inspect">
+    <div class="readout"><span id="selected"></span><b id="paircount"></b></div>
+    <div id="lines"></div>
+    <p class="hint" id="reason"></p>
+    <div class="bottomArea"><button id="weak" class="linkbtn">Next easiest site <span>→</span></button><button id="dots" class="linkbtn">Hide lines</button></div>
+   </div>
+   <div id="replay" hidden>
+    <div class="readout"><span id="action"></span><b id="stage"></b></div>
+    <div id="spark">
+      <svg id="trace" viewBox="0 0 400 108" role="img" aria-label="Point count over 34 steps"></svg>
+      <input type="range" id="scrub" min="0" max="34" value="0" aria-label="Move number">
+    </div>
+    <div class="steps"><button id="rewind" aria-label="Go to first move" title="Go to start">↺</button><button id="back" aria-label="Previous move">←</button><button id="go" class="dark">Play route</button><button id="next" aria-label="Next move">→</button></div>
+    <p class="hint" id="story"></p>
+   </div>
+   <div id="edit" hidden>
+    <div class="readout"><span id="picked"></span><b id="difference"></b></div>
+    <p class="hint" id="edithelp"></p>
+    <div class="steps"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Start over</button></div>
+    <p class="fine">Select a point to remove it or an empty site to add one. A line through two points blocks every other site on it. Each layout keeps your edits until you reload this page.</p>
+   </div>
+   <div class="conclusion"><p id="insight"></p><button class="verify" id="verify"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Check the proof</span></button></div>
+ </section>
+</main>
+<div class="width utility">
+ <span id="bottom">Coordinates start at (0, 0) in the lower left.</span>
+ <button class="plain" id="help">Keyboard &amp; touch</button>
+</div>
+<p class="sr" role="status" id="announce"></p>
+<dialog id="info" aria-labelledby="dTitle"><div class="inner"><div class="over"><span id="sub"></span><button id="close" aria-label="Close dialog">×</button></div><h2 id="dTitle"></h2><div id="copy"></div></div></dialog>
+<noscript>Enable JavaScript to inspect the boards and replay the proof.</noscript>
+<script>
+const data={"s17":{"n":17,"title":"Start \u00b7 32 points","p":[[6,0],[7,0],[9,1],[13,1],[1,2],[4,2],[5,3],[8,3],[5,4],[13,4],[11,5],[12,5],[1,6],[15,6],[3,7],[15,7],[0,8],[12,8],[0,9],[14,9],[3,10],[4,10],[2,11],[10,11],[7,12],[10,12],[11,13],[14,13],[2,14],[6,14],[8,15],[9,15]]},"m17":{"n":17,"title":"Route endpoint \u00b7 34 points","p":[[0,0],[6,0],[10,1],[13,1],[12,2],[16,2],[5,3],[8,3],[3,4],[5,4],[11,5],[13,5],[1,6],[15,6],[3,7],[9,7],[12,8],[15,8],[8,9],[14,9],[0,10],[2,10],[2,11],[4,11],[7,12],[16,12],[11,13],[14,13],[1,14],[7,14],[4,15],[9,15],[6,16],[10,16]]},"a17":{"n":17,"title":"Other maximum \u00b7 34 points","p":[[10,0],[13,0],[1,1],[7,1],[5,2],[7,2],[0,3],[12,3],[3,4],[5,4],[12,5],[14,5],[0,6],[8,6],[14,7],[15,7],[6,8],[10,8],[1,9],[2,9],[8,10],[16,10],[2,11],[4,11],[11,12],[13,12],[4,13],[16,13],[9,14],[11,14],[9,15],[15,15],[3,16],[6,16]]},"s57":{"n":57,"title":"Start \u00b7 112 points","p":[[27,0],[32,0],[17,1],[34,1],[4,2],[25,2],[14,3],[17,3],[20,4],[53,4],[30,5],[36,5],[9,6],[12,6],[36,7],[45,7],[14,8],[42,8],[20,9],[49,9],[7,10],[44,10],[10,11],[29,11],[39,12],[49,12],[8,13],[34,13],[47,14],[52,14],[15,15],[40,15],[12,16],[26,16],[52,17],[54,17],[28,18],[33,18],[5,19],[7,19],[46,20],[51,20],[1,21],[13,21],[18,22],[24,22],[0,23],[24,23],[32,24],[33,24],[5,25],[53,25],[11,26],[39,26],[18,27],[55,27],[0,28],[37,28],[16,29],[44,29],[2,30],[50,30],[22,31],[23,31],[31,32],[55,32],[31,33],[37,33],[42,34],[54,34],[4,35],[9,35],[48,36],[50,36],[22,37],[27,37],[1,38],[3,38],[29,39],[43,39],[15,40],[40,40],[3,41],[8,41],[21,42],[47,42],[6,43],[16,43],[26,44],[45,44],[11,45],[48,45],[6,46],[35,46],[13,47],[41,47],[10,48],[19,48],[43,49],[46,49],[19,50],[25,50],[2,51],[35,51],[38,52],[41,52],[30,53],[51,53],[21,54],[38,54],[23,55],[28,55]]},"m57":{"n":57,"title":"Maximum \u00b7 114 points","p":[[27,0],[30,0],[23,1],[39,1],[21,2],[27,2],[14,3],[17,3],[5,4],[46,4],[43,5],[52,5],[16,6],[34,6],[7,7],[18,7],[30,8],[31,8],[23,9],[41,9],[4,10],[12,10],[16,11],[37,11],[19,12],[46,12],[5,13],[28,13],[24,14],[53,14],[9,15],[36,15],[45,16],[50,16],[1,17],[53,17],[31,18],[49,18],[11,19],[44,19],[15,20],[32,20],[22,21],[54,21],[6,22],[35,22],[47,23],[55,23],[20,24],[42,24],[8,25],[18,25],[0,26],[8,26],[54,27],[56,27],[13,28],[43,28],[0,29],[2,29],[48,30],[56,30],[38,31],[48,31],[14,32],[36,32],[1,33],[9,33],[21,34],[50,34],[2,35],[34,35],[24,36],[41,36],[12,37],[45,37],[7,38],[25,38],[3,39],[55,39],[6,40],[11,40],[20,41],[47,41],[3,42],[32,42],[28,43],[51,43],[10,44],[37,44],[19,45],[40,45],[44,46],[52,46],[15,47],[33,47],[25,48],[26,48],[38,49],[49,49],[22,50],[40,50],[4,51],[13,51],[10,52],[51,52],[39,53],[42,53],[29,54],[35,54],[17,55],[33,55],[26,56],[29,56]]},"s75":{"n":75,"title":"Known 148 \u00b7 76 crop A","p":[[37,0],[42,0],[24,1],[50,1],[30,2],[32,2],[37,3],[47,3],[19,4],[50,4],[42,5],[54,5],[21,6],[59,6],[20,7],[46,7],[51,8],[61,8],[22,9],[35,9],[20,10],[45,10],[52,11],[61,11],[18,12],[31,12],[59,13],[60,13],[8,14],[11,14],[13,15],[46,15],[6,16],[13,16],[22,17],[40,17],[43,18],[63,18],[26,19],[71,19],[65,20],[68,20],[5,21],[69,21],[58,22],[66,22],[11,23],[31,23],[8,24],[74,24],[1,25],[4,25],[48,26],[56,26],[26,27],[39,27],[3,28],[36,28],[7,29],[15,29],[10,30],[73,30],[52,31],[63,31],[18,32],[73,32],[0,33],[5,33],[34,34],[41,34],[17,35],[66,35],[27,36],[47,36],[72,37],[0,38],[3,38],[28,39],[48,39],[9,40],[58,40],[34,41],[41,41],[70,42],[2,43],[57,43],[12,44],[23,44],[2,45],[65,45],[60,46],[68,46],[39,47],[72,47],[36,48],[49,48],[19,49],[27,49],[71,50],[74,50],[1,51],[67,51],[44,52],[64,52],[9,53],[17,53],[6,54],[70,54],[7,55],[10,55],[4,56],[49,56],[12,57],[32,57],[35,58],[53,58],[62,59],[69,59],[29,60],[62,60],[64,61],[67,61],[15,62],[16,62],[44,63],[57,63],[14,64],[23,64],[30,65],[55,65],[40,66],[53,66],[14,67],[24,67],[29,68],[55,68],[16,69],[54,69],[21,70],[33,70],[25,71],[56,71],[28,72],[38,72],[43,73],[45,73],[25,74],[51,74]]},"b75":{"n":75,"title":"Known 148 \u00b7 76 crop B","p":[[33,0],[36,0],[26,1],[46,1],[27,2],[43,2],[11,3],[36,3],[15,4],[54,4],[50,5],[56,5],[13,6],[25,6],[20,7],[45,7],[18,8],[66,8],[8,9],[58,9],[28,10],[44,10],[38,11],[72,11],[41,12],[59,12],[59,13],[69,13],[30,14],[51,14],[57,15],[71,15],[12,16],[13,16],[9,17],[19,17],[15,18],[67,18],[5,19],[58,19],[51,20],[68,20],[4,21],[48,21],[23,22],[38,22],[34,23],[53,23],[14,24],[20,24],[5,25],[69,25],[32,26],[74,26],[21,27],[73,27],[42,28],[65,28],[1,29],[31,29],[7,30],[61,30],[10,31],[46,31],[2,32],[49,32],[28,33],[12,34],[52,34],[35,35],[40,35],[72,36],[11,37],[22,37],[53,38],[64,38],[0,39],[3,39],[35,40],[40,40],[23,41],[63,41],[0,42],[47,42],[26,43],[73,43],[29,44],[65,44],[14,45],[68,45],[44,46],[74,46],[10,47],[33,47],[2,48],[54,48],[1,49],[43,49],[6,50],[70,50],[55,51],[61,51],[22,52],[41,52],[37,53],[52,53],[27,54],[71,54],[7,55],[24,55],[17,56],[70,56],[8,57],[60,57],[56,58],[66,58],[62,59],[63,59],[4,60],[18,60],[24,61],[45,61],[6,62],[16,62],[16,63],[34,63],[3,64],[37,64],[31,65],[47,65],[17,66],[67,66],[9,67],[57,67],[30,68],[55,68],[50,69],[62,69],[19,70],[25,70],[21,71],[60,71],[39,72],[64,72],[32,73],[48,73],[29,74],[49,74]]},"c75":{"n":75,"title":"Known 148 \u00b7 74 layout A","p":[[25,0],[45,0],[44,1],[54,1],[22,2],[40,2],[15,3],[69,3],[3,4],[18,4],[30,5],[50,5],[36,6],[46,6],[40,7],[50,7],[19,8],[55,8],[11,9],[53,9],[37,10],[44,10],[32,11],[64,11],[21,12],[25,12],[14,13],[27,13],[51,14],[60,14],[42,15],[70,15],[16,16],[57,16],[39,17],[53,17],[8,18],[69,18],[1,19],[65,19],[9,20],[17,20],[45,21],[61,21],[14,22],[71,22],[5,23],[7,23],[26,24],[30,24],[61,25],[73,25],[34,26],[49,26],[6,27],[60,27],[0,28],[21,28],[1,29],[10,29],[49,30],[68,30],[15,31],[38,31],[35,32],[62,32],[2,33],[7,33],[17,34],[47,34],[31,35],[41,35],[10,36],[67,36],[6,37],[63,37],[32,38],[42,38],[26,39],[56,39],[66,40],[71,40],[11,41],[38,41],[35,42],[58,42],[5,43],[24,43],[63,44],[72,44],[52,45],[73,45],[13,46],[67,46],[24,47],[39,47],[0,48],[12,48],[43,49],[47,49],[66,50],[68,50],[2,51],[59,51],[12,52],[28,52],[56,53],[64,53],[8,54],[72,54],[4,55],[65,55],[20,56],[34,56],[16,57],[57,57],[3,58],[31,58],[13,59],[22,59],[46,60],[59,60],[48,61],[52,61],[9,62],[41,62],[29,63],[36,63],[20,64],[62,64],[18,65],[54,65],[23,66],[33,66],[27,67],[37,67],[23,68],[43,68],[55,69],[70,69],[4,70],[58,70],[33,71],[51,71],[19,72],[29,72],[28,73],[48,73]]},"d75":{"n":75,"title":"Known 148 \u00b7 74 layout B","p":[[9,0],[25,0],[16,1],[32,1],[42,2],[46,2],[35,3],[47,3],[19,4],[50,4],[33,5],[59,5],[49,6],[55,6],[17,7],[33,7],[22,8],[61,8],[28,9],[73,9],[49,10],[60,10],[29,11],[41,11],[8,12],[35,12],[10,13],[15,13],[5,14],[56,14],[52,15],[60,15],[50,16],[72,16],[14,17],[66,17],[6,18],[45,18],[25,19],[69,19],[37,20],[52,20],[15,21],[20,21],[46,22],[65,22],[4,23],[16,23],[6,24],[10,24],[54,25],[73,25],[3,26],[43,26],[2,27],[22,27],[18,28],[64,28],[36,29],[62,29],[26,30],[31,30],[2,31],[43,31],[11,32],[72,32],[66,33],[68,33],[34,34],[39,34],[61,35],[70,35],[20,36],[44,36],[29,37],[53,37],[3,38],[12,38],[34,39],[39,39],[5,40],[7,40],[1,41],[62,41],[30,42],[71,42],[42,43],[47,43],[11,44],[37,44],[9,45],[55,45],[51,46],[71,46],[30,47],[70,47],[0,48],[19,48],[63,49],[67,49],[57,50],[69,50],[8,51],[27,51],[53,52],[58,52],[21,53],[36,53],[4,54],[48,54],[28,55],[67,55],[7,56],[59,56],[1,57],[23,57],[13,58],[21,58],[17,59],[68,59],[58,60],[63,60],[38,61],[65,61],[32,62],[44,62],[13,63],[24,63],[0,64],[45,64],[12,65],[51,65],[40,66],[56,66],[18,67],[24,67],[14,68],[40,68],[23,69],[54,69],[26,70],[38,70],[27,71],[31,71],[41,72],[57,72],[48,73],[64,73]]},"e75":{"n":75,"title":"146 \u00b7 73 layout","p":[[25,0],[31,0],[36,1],[45,1],[23,2],[31,2],[8,3],[43,3],[26,4],[67,4],[4,5],[19,5],[14,6],[24,6],[51,7],[56,7],[30,8],[69,8],[43,9],[61,9],[33,10],[47,10],[9,11],[28,11],[15,12],[35,12],[46,13],[50,13],[50,14],[66,14],[18,15],[60,15],[7,16],[20,16],[17,17],[35,17],[49,18],[57,18],[38,19],[67,19],[24,20],[56,20],[7,21],[32,21],[13,22],[14,22],[18,23],[70,23],[52,24],[66,24],[10,25],[72,25],[13,26],[68,26],[1,27],[33,27],[34,28],[61,28],[3,29],[9,29],[32,30],[64,30],[70,31],[72,31],[42,32],[51,32],[45,33],[62,33],[19,34],[44,34],[55,35],[60,35],[1,36],[71,36],[12,37],[17,37],[28,38],[53,38],[10,39],[27,39],[21,40],[30,40],[0,41],[2,41],[8,42],[40,42],[63,43],[69,43],[11,44],[38,44],[39,45],[71,45],[4,46],[59,46],[0,47],[62,47],[6,48],[20,48],[2,49],[54,49],[58,50],[59,50],[40,51],[65,51],[16,52],[48,52],[5,53],[34,53],[15,54],[23,54],[37,55],[55,55],[52,56],[65,56],[12,57],[54,57],[6,58],[22,58],[22,59],[26,59],[37,60],[57,60],[44,61],[63,61],[25,62],[39,62],[11,63],[29,63],[3,64],[42,64],[16,65],[21,65],[48,66],[58,66],[53,67],[68,67],[5,68],[46,68],[29,69],[64,69],[41,70],[49,70],[27,71],[36,71],[41,72],[47,72]]},"f75":{"n":75,"title":"146 \u00b7 from scratch","p":[[0,13],[0,32],[1,44],[1,52],[2,30],[2,39],[3,60],[3,64],[4,24],[4,36],[5,43],[5,62],[6,56],[6,65],[7,48],[7,54],[8,18],[8,23],[9,6],[9,36],[10,3],[10,29],[11,42],[11,47],[12,5],[12,27],[13,17],[13,74],[14,3],[14,59],[15,14],[15,21],[16,24],[16,49],[17,53],[17,61],[18,6],[18,66],[19,41],[19,46],[20,7],[20,37],[21,17],[21,59],[22,1],[22,46],[23,23],[23,66],[24,58],[24,70],[25,16],[25,26],[26,7],[26,49],[27,11],[27,62],[28,19],[28,22],[29,40],[29,64],[30,1],[30,72],[31,5],[31,33],[32,11],[32,74],[33,19],[33,43],[34,29],[35,2],[36,65],[36,70],[37,20],[37,54],[38,4],[38,9],[39,72],[40,45],[41,31],[41,55],[42,0],[42,63],[43,41],[43,69],[44,2],[44,73],[45,10],[45,34],[46,52],[46,55],[47,12],[47,63],[48,25],[48,67],[49,48],[49,58],[50,4],[50,16],[51,8],[51,51],[52,28],[52,73],[53,15],[53,57],[54,37],[54,67],[55,28],[55,33],[56,8],[56,68],[57,13],[57,21],[58,25],[58,50],[59,53],[59,60],[60,15],[60,71],[61,0],[61,57],[62,47],[62,69],[63,27],[63,32],[64,45],[64,71],[65,38],[65,68],[66,51],[66,56],[67,20],[67,26],[68,9],[68,18],[69,12],[69,31],[70,38],[70,50],[71,10],[71,14],[72,35],[72,44],[73,22],[73,30],[74,42],[74,61]]},"g75":{"n":75,"title":"144 \u00b7 from scratch","p":[[0,28],[0,41],[1,43],[1,55],[2,16],[2,51],[3,32],[3,36],[4,35],[4,57],[5,15],[5,20],[6,22],[6,43],[7,60],[7,64],[8,46],[8,49],[9,10],[9,36],[10,7],[10,65],[11,19],[11,23],[12,18],[12,40],[13,45],[13,47],[14,7],[14,53],[15,58],[15,69],[16,15],[16,72],[17,4],[17,39],[18,26],[18,62],[19,1],[19,63],[20,44],[20,69],[21,14],[22,47],[22,68],[23,2],[23,63],[24,45],[25,8],[25,34],[26,56],[27,13],[27,22],[28,8],[28,74],[29,13],[29,24],[30,20],[30,32],[31,1],[31,6],[32,44],[32,71],[33,0],[33,37],[34,12],[34,49],[35,17],[35,70],[36,65],[36,71],[37,33],[37,41],[38,3],[38,9],[39,4],[39,57],[40,25],[40,62],[41,37],[41,74],[42,3],[42,30],[43,68],[43,73],[44,42],[44,54],[45,50],[45,61],[46,0],[46,66],[47,52],[47,61],[48,18],[49,40],[49,66],[50,29],[51,11],[51,72],[52,6],[52,27],[53,60],[54,5],[54,30],[55,11],[55,73],[56,12],[56,48],[57,35],[57,70],[58,2],[58,59],[59,5],[59,16],[60,21],[60,67],[61,27],[61,29],[62,34],[62,56],[63,51],[63,55],[64,9],[64,67],[65,38],[65,64],[66,25],[66,28],[67,10],[67,14],[68,31],[68,52],[69,54],[69,59],[70,17],[70,39],[71,38],[71,42],[72,23],[72,58],[73,19],[73,31],[74,33],[74,46]]}};
+const route=[["-",1,2],["-",4,10],["-",10,11],["+",16,2],["-",6,14],["+",1,14],["-",8,15],["+",4,15],["-",13,4],["+",10,16],["-",10,12],["+",16,12],["-",0,9],["+",8,9],["-",9,1],["+",0,10],["-",12,5],["+",10,1],["+",13,5],["-",4,2],["+",4,11],["+",12,2],["-",2,14],["-",3,10],["+",6,16],["-",7,0],["+",2,10],["+",7,14],["-",0,8],["+",0,0],["+",3,4],["-",15,7],["+",9,7],["+",15,8]];
+"use strict";
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const board=$('board'),cx=board.getContext('2d'),field=$('field');
+const varColor=name=>getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();
+const blue=varColor('blue'),ink=varColor('ink'),white=varColor('white'),yellow=varColor('yellow'),mint=varColor('mint');
+const palette=[yellow,mint,'#ffa591','#e2c2ff','#a8eb9f','#ffd5ee'];
+const tone=i=>palette[i%palette.length],fmt=p=>'('+p.join(', ')+')',num=x=>x.toLocaleString('en-US');
+const key=([x,y])=>x+100*y,same=(a,b)=>a&&b&&key(a)===key(b);
+const copy=a=>a.map(p=>[...p]);
+const legalLine=(p,q,r)=>(p[0]-q[0])*(p[1]-r[1])===(p[0]-r[0])*(p[1]-q[1]);
+const present=(a,p)=>a.some(q=>same(p,q));
+const D=Array.from({length:route.length+1},(_,i)=>32+route.slice(0,i).reduce((s,[op])=>s+(op==='+'?1:-1),0));
+let side=17,id='s17',mode='inspect',pts=[],catalog=[],chosen=[2,2],hovered=null,hilite=-1,freeze=-1;
+let linesOn=true,heat=false,step=0,timer=0,move=null,switched=false,sidepx=500,gap=27,margin=30;
+let notice='',editHistory={},dragging=false;
+const selectedFor={s17:[2,2],s57:null,s75:null,c75:[74,74],d75:[74,74],e75:[55,17]};
+const savedBoard={17:'s17',57:'s57',75:'s75'};
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function colPairs(p,set=pts){
+  const pairs=[];
+  for(let i=1;i<set.length;i++)for(let j=0;j<i;j++)if(legalLine(p,set[i],set[j]))pairs.push([set[j],set[i]]);
+  const kind=([a,b])=>a[1]===b[1]?0:a[0]===b[0]?1:2;
+  pairs.sort((a,b)=>kind(a)-kind(b));
+  return pairs;
+}
+function blocking(set,n){
+ const costs=Array(n*n).fill(0);
+ for(let i=0;i<set.length;i++){
+  const [x,y]=set[i];
+  for(let j=i+1;j<set.length;j++){
+   let dx=set[j][0]-x,dy=set[j][1]-y;
+   const g=gcd(Math.abs(dx),Math.abs(dy));dx/=g;dy/=g;
+   for(let s of [-1,1])for(let a=x+s*dx,b=y+s*dy;a>=0&&a<n&&b>=0&&b<n;a+=s*dx,b+=s*dy)costs[a+n*b]++;
+  }
+ }
+ for(let [x,y] of set)costs[x+n*y]=-1;
+ return costs;
+}
+function stats(costs){
+ let empty=0,lo=Infinity,num=0,max=0;
+ for(const c of costs)if(c>=0){empty++;if(c<lo)lo=c,num=0;if(c===lo)num++;max=Math.max(max,c)}
+ return {empty,lo,num,max};
+}
+const bank={};
+for(const [k,b] of Object.entries(data)){
+ const c=blocking(b.p,b.n);bank[k]={c,...stats(c)};
+}
+function lookup([x,y]){return catalog[y*side+x]}
+function easiest(){const k=stats(catalog).lo;let i=catalog.indexOf(k);return [i%side,Math.floor(i/side)]}
+function project([x,y]){return [margin+gap*x,margin+gap*(side-1-y)]}
+function locate(e){
+ const r=board.getBoundingClientRect();
+ let x=e.clientX-r.left,y=e.clientY-r.top;
+ const bound=t=>Math.max(0,Math.min(side-1,Math.round((t-margin)/gap)));
+ return [bound(x),side-1-bound(y)];
+}
+function rect(ctx,x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)}
+function circle(ctx,x,y,r,color,stroke=0){
+ ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+ if(stroke){ctx.strokeStyle=color;ctx.lineWidth=stroke;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}
+}
+function segment(ctx,a,b,color,w,alpha=1){
+ ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();ctx.globalAlpha=1;
+}
+function boardSize(){
+ const r=board.getBoundingClientRect();if(!r.width)return;
+ sidepx=r.width;const dpr=Math.min(3,Math.max(window.devicePixelRatio||1,2));
+ board.width=board.height=Math.ceil(sidepx*dpr);cx.setTransform(board.width/sidepx,0,0,board.height/sidepx,0,0);
+ margin=sidepx*.061;gap=(sidepx-margin*2)/(side-1);
+ draw();
+}
+function draw(){
+ const c=cx,s=sidepx,B=s-margin;
+ if(!pts||!catalog.length||s<5)return;
+ c.clearRect(0,0,s,s);rect(c,0,0,s,s,blue);
+ const small=side>35,dot=small?Math.max(1.85,gap*.335):gap*.208;
+ const indices=side===17?[0,4,8,12,16]:side===57?[0,8,16,24,32,40,48,56]:[0,10,20,30,40,50,60,74];
+ const sc=Math.min(13,Math.max(9,s*.021));
+ c.font='500 '+sc+'px Menlo, monospace';c.textAlign='center';c.textBaseline='middle';
+ if(heat){
+   const t=stats(catalog);
+   for(let i=0;i<catalog.length;i++)if(catalog[i]>=0){
+     const p=[i%side,Math.floor(i/side)],[x,y]=project(p);
+     let k=catalog[i]-t.lo;
+     c.globalAlpha=k===0?.94:.65/(1+k*.5);
+     const w=gap*(small?.93:.83);rect(c,x-w/2,y-w/2,w,w,k===0?yellow:mint);c.globalAlpha=1;
+     if(!small&&gap>=15){c.fillStyle=k===0?ink:white;c.font='500 '+Math.round(gap*.48)+'px Menlo, monospace';c.fillText(catalog[i],x,y+.7)}
+   }
+ }
+ for(let i=0;i<side;i++){
+    let x=margin+gap*i,y=B-gap*i,main=indices.includes(i);
+    let alpha=small?(main?.29:.115):(main?.48:.26);
+    segment(c,[x,margin],[x,B],white,main?.95:.8,alpha);
+    segment(c,[margin,y],[B,y],white,main?.95:.8,alpha);
+    if(main){
+      c.font='500 '+sc+'px Menlo, monospace';c.fillStyle='#d9e6ff';
+      c.fillText(i,x,B+margin*.48);c.fillText(i,margin*.45,y+.5);
+    }
+    if(!small&&!heat)for(let j=0;j<side;j++)circle(c,x,margin+j*gap,gap*.042,'#9fb8e8');
+ }
+ const p=mode==='replay'?(step<4?[16,2]:null):chosen;
+ const watch=p&&lookup(p)>=0&&linesOn?colPairs(p):[];
+ const selected=hilite>=0?hilite:freeze;
+ const hits=new Map();
+ const weight=small?Math.max(1,gap*.14):Math.max(1.75,gap*.08);
+ for(let i=0;i<watch.length;i++){
+    if(selected>=0&&i!==selected)continue;
+    const [a,b]=watch[i],color=tone(i);
+    const list=[p,a,b].sort(([x,y],[a,b])=>x-a||y-b);
+    segment(c,project(list[0]),project(list[2]),color,weight,watch.length>12&&selected<0?.56:1);
+    hits.set(key(a),color);hits.set(key(b),color);
+ }
+ for(let a of pts){
+    const [x,y]=project(a),color=hits.get(key(a)),r=color?dot*1.19:dot;
+    if(!small||!!color)circle(c,x,y,r+Math.min(1.5,dot*.29),blue);
+    circle(c,x,y,r,color||white);
+ }
+ if(p){
+   const [x,y]=project(p),r=small?Math.max(4,gap*.6):gap*.309;
+   if(lookup(p)>=0)circle(c,x,y,r,blue);
+   circle(c,x,y,r+1,white,small?1.5:2.1);
+   if(lookup(p)>=0)circle(c,x,y,Math.max(1.4,r*.39),lookup(p)?yellow:mint);
+ }
+ if(mode==='replay'&&move){
+   const [op,x,y]=move;let [u,v]=project([x,y]);
+   circle(c,u,v,gap*.41,op==='+'?mint:yellow,2.5);
+   if(op==='-')segment(c,[u-gap*.18,v],[u+gap*.18,v],yellow,2.4);
+   else circle(c,u,v,dot,mint);
+ }
+ if(hovered&&!same(hovered,p)){
+   const [x,y]=project(hovered);
+   circle(c,x,y,Math.max(4,gap*.32),white,1.35);
+ }
+ const coord=hovered||(mode==='replay'&&move?move.slice(1):p);
+ $('coords').textContent=coord?'x '+coord[0]+'   y '+coord[1]:'';
+ if(hovered&&small&&mode!=='replay')magnify(hovered);else $('zoom').hidden=true;
+}
+function magnify(p){
+ const z=$('zoom'),can=$('lens');z.hidden=false;
+ z.style.left=p[0]<side*.4&&p[1]>side*.6?'auto':'11px';z.style.right=z.style.left==='auto'?'11px':'auto';
+ const c=can.getContext('2d');can.width=can.height=296;
+ const [x,y]=project(p),f=board.width/sidepx,size=gap*6.65*f;
+ c.drawImage(board,f*x-size/2,f*y-size/2,size,size,0,0,296,296);
+ circle(c,148,148,23,white,3);
+}
+function announce(text){$('announce').textContent=text}
+function buttonOn(root,attr,current){for(let b of all(root+' button'))b.setAttribute('aria-pressed',String(b.dataset[attr]===String(current)))}
+function heading(){
+ const words={
+  s17:['Exact result','To reach 34, <br>first fall to 29.','Start with 32 points. Add or remove one at a time. Keep every line free of triples. Three points must go before a new one can enter.'],
+  m17:['Maximum','Two in each row. <br>All 34 fit.','The final board in the replay has the maximum number of points. It shares 16 positions with the start.'],
+  a17:['Maximum','A second way <br>to place 34.','A different 17-grid solution also attains the row bound. Every line contains at most two points.'],
+  s57:['Lower bound','To reach 113, <br>first lose eight.','This 112-point board needs at least four deletions for a new site. A longer search shows that any route to a larger set must lose at least eight.'],
+  m57:['Maximum','All 114 points <br>fit the square.','Two points in each of 57 rows is the upper bound. This board reaches it without any collinear triple.'],
+  e75:['Lower bound','146 points. <br>Lose at least seven.','This 73-grid solution sits inside the 75-grid. To reach even 147 from here by single moves, the board must fall to 139 or fewer.'],
+  f75:['Search result','146 points <br>from scratch.','A search with rotational symmetry found this legal set. Every empty site is blocked. The best public count I could verify for this grid is 148.'],
+  g75:['Lower bound','144 points. <br>Lose at least seven.','The search also found this 144-point set. Reaching 145 by single moves must pass through 137 or fewer, even though the same grid holds at least 148.']
+ };
+ const [label,title,lede]=words[id]||['Open problem','Can you place <br>point 149?','This known layout holds 148 points. Every empty site is blocked. There’s room for at most 150 by the row count, and the exact maximum remains open in the sources checked.'];
+ $('kind').textContent=label;$('dimension').textContent=side+' × '+side;$('title').innerHTML=title;$('lede').textContent=lede;
+}
+function display(){
+ const result=stats(catalog);
+ $('count').textContent=pts.length+' point'+(pts.length===1?'':'s');
+ $('status').textContent=heat?'Gold = lowest cost ('+result.lo+')':(result.lo>0?'All '+num(result.empty)+' empty sites blocked':num(result.num)+' open site'+(result.num===1?'':'s'));
+ $('heat').setAttribute('aria-pressed',String(heat));$('heat').disabled=mode==='replay';
+ $('boards').value=id;
+ document.querySelector('[data-mode=replay]').hidden=side!==17;
+ buttonOn('#modes','mode',mode);buttonOn('#grids','grid',side);
+ for(let m of ['inspect','edit','replay'])$(m).hidden=mode!==m;
+ if(mode==='inspect')inspect();else if(mode==='replay')replay();else edit();
+ let insight=side===17?'<b>Exactly three.</b> Adding a new point requires at least three deletions. Replay the path to see why three suffice.':side===57?'<b>At least eight.</b> Two independent searches ruled out every route from 112 to 113 that stays at 105 or more.':'<b>148 to 150.</b> The four known layouts here each require losing at least seven points to reach a different 148-point layout or anything larger.';
+ $('insight').innerHTML=insight;
+ $('verify').lastElementChild.textContent=side===17?'Check the proof':'Check these boards';
+ $('bottom').textContent=mode==='edit'?'Changes stay in this window. Save your layout with CSV.':side===17?'Coordinates start at (0, 0) in the lower left.':'Use the arrow keys for precise selection or drag on the grid to magnify.';
+ draw();
+}
+function inspect(){
+ const p=chosen,L=$('lines'),occupied=lookup(p)<0;
+ $('selected').textContent=fmt(p);
+ const pairs=occupied?[]:colPairs(p);
+ $('paircount').textContent=occupied?'Occupied':pairs.length+' blocking pair'+(pairs.length===1?'':'s');
+ L.replaceChildren();L.hidden=!pairs.length;
+ pairs.forEach(([a,b],i)=>{
+   let btn=document.createElement('button');
+   btn.className='pair';btn.style.setProperty('--tone',tone(i));btn.setAttribute('aria-pressed',String(i===freeze));
+   btn.innerHTML='<span class="sw"></span>'+fmt(a)+'<span class="dash"></span>'+fmt(b)+'<small>'+(a[0]===b[0]?'Column':a[1]===b[1]?'Row':'Diagonal')+'</small>';
+   btn.title='Isolate this line';btn.onmouseenter=()=>{hilite=i;draw()};btn.onmouseleave=()=>{hilite=-1;draw()};
+   btn.onclick=()=>{freeze=freeze===i?-1:i;hilite=-1;linesOn=true;$('dots').textContent='Hide lines';Array.from(L.children).forEach((a,k)=>a.setAttribute('aria-pressed',String(k===freeze)));draw()};
+   L.append(btn);
+ });
+ L.scrollTop=0;
+ $('reason').textContent=occupied?'A point already sits here. Select any empty intersection to see which pairs block it.':pairs.length?('Each pair lies on a line through this site. '+(pairs.length>1?'The pairs share no endpoints, so at least '+pairs.length+' points must go before you can place one here.':'Remove either endpoint to open this site.')):'No pair blocks this site. You can add a point here.';
+ $('dots').disabled=occupied||pairs.length===0;$('dots').textContent=linesOn?'Hide lines':'Show lines';
+ $('weak').firstChild.textContent=bank[id].num===1?'Show easiest site ':'Next easiest site ';
+}
+function stopRoute(){if(timer)clearInterval(timer);timer=0;$('go').textContent=step===34?'Play again':'Play route'}
+function routeFrame(k){
+ step=k;move=k?route[k-1]:null;pts=copy(data.s17.p);
+ for(let i=0;i<k;i++){
+   const [op,x,y]=route[i];if(op==='-')pts=pts.filter(p=>!same(p,[x,y]));else pts.push([x,y]);
+ }
+ catalog=blocking(pts,side);if(step===34)stopRoute();display();
+}
+function replay(){
+ $('action').textContent=move?((move[0]==='+'?'Add ':'Remove ')+fmt(move.slice(1))):'32 points at the start';
+ $('stage').textContent='Move '+step+' / 34';$('scrub').value=step;
+ const chart=D.map((v,i)=>[31+i*(357/34),95-(v-29)*16.3]);
+ $('trace').innerHTML=[29,32,34].map(v=>{let y=95-(v-29)*16.3;return '<text x="1" y="'+(y+3)+'" fill="'+ink+'" font-size="11" font-family="Menlo,monospace">'+v+'</text><path stroke="'+ink+'" opacity=".15" d="M28 '+y+'h368"/>'}).join('')+
+    '<polyline points="'+chart.join(' ')+'" fill="none" stroke="'+blue+'" opacity=".24" stroke-width="2.2"/><polyline points="'+chart.slice(0,step+1).join(' ')+'" fill="none" stroke="'+blue+'" stroke-width="2.6" stroke-linejoin="round"/><circle fill="'+yellow+'" stroke="'+ink+'" stroke-width="1.5" cx="'+chart[step][0]+'" cy="'+chart[step][1]+'" r="5"/>';
+ $('back').disabled=$('rewind').disabled=step===0;$('next').disabled=step===34;$('go').textContent=timer?'Pause':step===34?'Play again':'Play route';
+ $('story').textContent=step===0?'Watch the three lines through (16, 2). The first three moves clear them one at a time.':step<3?'Gold marks the removal. The lines show which pairs still block (16, 2).':step===3?'29 remain. The first new site is now free. No path that stays above 29 can reach 34.':step===34?'34 points. Two in every row is the maximum. The lowest count along this entire path was 29.':step>=33?'The board is already larger than the starting set. One more addition reaches 34.':'Gold marks a removal. Turquoise marks an addition. The point count stays at or above 29.';
+}
+function work(){return editHistory[id]||(editHistory[id]={past:[copy(data[id].p)],i:0})}
+function edit(){
+ const h=work(),d=pts.length-data[id].p.length;
+ $('undo').disabled=!h.i;$('redo').disabled=h.i===h.past.length-1;
+ $('reset').disabled=h.past.length===1;
+ $('picked').textContent=chosen?fmt(chosen):'Your layout';
+ $('difference').textContent=(d>0?'+':'')+d+' from start';
+ $('edithelp').textContent=notice||'Try to grow this board without making any three points collinear. Every move is checked immediately.';
+}
+function editState(){pts=copy(work().past[work().i]);catalog=blocking(pts,side);display()}
+function pick(p){
+ hovered=null;freeze=hilite=-1;chosen=p;move=null;linesOn=true;
+ if(mode==='replay')return;
+ if(mode==='edit'){
+  let value=lookup(p);
+  if(value>0)notice='Blocked by '+value+' pair'+(value===1?'':'s')+'. Remove one endpoint of each highlighted pair first.';
+  else{
+    let next=value<0?pts.filter(q=>!same(q,p)):[...pts,p];
+    const h=work();h.past.length=h.i+1;h.past.push(next);h.i++;
+    notice=(value<0?'Removed ':'Added ')+fmt(p)+'. '+next.length+' points remain, with no collinear triple.';
+    if(next.length===2*side)notice='You reached the maximum of '+next.length+' points. Save this layout with CSV.';
+    else if(side===75&&next.length>148)notice='149 legal points. Save the CSV now for independent verification.';
+    chosen=null;editState();announce(notice);return;
+  }
+ }
+ display();announce(mode==='edit'?notice:fmt(p)+' '+$('paircount').textContent);
+}
+function showMode(m){
+ stopRoute();mode=m;move=null;hovered=null;freeze=hilite=-1;notice='';linesOn=true;
+ if(m==='replay'){
+  heat=false;id='s17';savedBoard[side]=id;chosen=null;heading();routeFrame(step);return;
+ }
+ heading();chosen=null;
+ if(m==='edit'){editState();return}
+ pts=copy(data[id].p);catalog=bank[id].c;chosen=selectedFor[id]||easiest();display();
+}
+function selectGrid(n,idValue=savedBoard[n]){
+ side=n;id=idValue;savedBoard[n]=id;step=0;heat=false;
+ $('boards').replaceChildren();
+ for(let [k,v] of Object.entries(data))if(v.n===side)$('boards').add(new Option(v.title,k,false,k===id));
+ board.style.touchAction=side>35?'none':'manipulation';showMode('inspect');boardSize();
+}
+$('boards').onchange=e=>selectGrid(side,e.target.value);
+for(let b of all('[data-grid]'))b.onclick=()=>selectGrid(+b.dataset.grid);
+for(let b of all('[data-mode]'))b.onclick=()=>{
+ showMode(b.dataset.mode);
+ if(window.matchMedia('(max-width:900px)').matches&&field.getBoundingClientRect().y>24&&mode!=='inspect'){
+   field.scrollIntoView({block:'start'});
+ }
+};
+$('heat').onclick=()=>{heat=!heat;display()};
+$('dots').onclick=()=>{linesOn=!linesOn;freeze=hilite=-1;display()};
+$('weak').onclick=()=>{
+ const lo=bank[id].lo,idx=chosen[0]+side*chosen[1];
+ for(let k=1;k<=side*side;k++){
+    let i=(idx+k)%(side*side);
+    if(catalog[i]===lo){pick([i%side,Math.floor(i/side)]);break}
+ }
+};
+$('undo').onclick=()=>{const h=work();if(h.i>0)h.i--;notice='Move undone.';chosen=null;editState()};
+$('redo').onclick=()=>{const h=work();if(h.i<h.past.length-1)h.i++;notice='Move restored.';chosen=null;editState()};
+$('reset').onclick=()=>{delete editHistory[id];chosen=null;notice='Starting layout restored.';editState()};
+$('rewind').onclick=()=>{stopRoute();routeFrame(0)};
+$('scrub').oninput=e=>{stopRoute();routeFrame(+e.target.value)};
+$('trace').onclick=e=>{const x=new DOMPoint(e.clientX,e.clientY).matrixTransform($('trace').getScreenCTM().inverse()).x;stopRoute();routeFrame(Math.max(0,Math.min(34,Math.round((x-31)*34/357))))};
+$('back').onclick=()=>{stopRoute();routeFrame(Math.max(0,step-1))};
+$('next').onclick=()=>{stopRoute();routeFrame(Math.min(34,step+1))};
+$('go').onclick=()=>{if(timer){stopRoute();return}if(step===34)routeFrame(0);timer=setInterval(()=>routeFrame(Math.min(34,step+1)),760);$('go').textContent='Pause'};
+$('download').onclick=()=>{
+ const csv='x,y\n'+[...pts].sort(([x,y],[a,b])=>y-b||x-a).map(p=>p.join(',')).join('\n')+'\n';
+ const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));let a=document.createElement('a');a.href=u;a.download='grid-'+side+'-'+id+'-'+mode+'-'+pts.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+};
+board.onpointerdown=e=>{
+ if(e.button!==0||mode==='replay')return;dragging=true;
+ if(e.pointerType==='mouse')board.focus({preventScroll:true});
+ board.setPointerCapture(e.pointerId);hovered=locate(e);draw();
+};
+board.onpointerup=e=>{if(!dragging||mode==='replay')return;dragging=false;pick(locate(e))};
+board.onpointermove=e=>{if(mode==='replay'||(e.pointerType!=='mouse'&&!dragging))return;let p=locate(e);if(!same(hovered,p)){hovered=p;draw()}};
+board.onpointercancel=()=>{hovered=null;dragging=false;draw()};
+board.onpointerleave=()=>{if(!dragging){hovered=null;draw()}};
+board.onkeydown=e=>{
+ const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]},delta=moves[e.key];
+ if(mode==='replay'){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$(e.key==='ArrowRight'?'next':'back').click()}
+    return;
+ }
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(hovered||chosen||easiest());return}
+ if(delta){
+   e.preventDefault();let [x,y]=hovered||chosen||easiest(),bound=k=>Math.min(side-1,Math.max(0,k));
+   hovered=[bound(x+delta[0]),bound(y+delta[1])];draw();announce(fmt(hovered)+' '+(lookup(hovered)<0?'occupied':lookup(hovered)+' pairs'));
+ }
+};
+function modal(label,title,text){
+ stopRoute();$('sub').textContent=label;$('dTitle').textContent=title;$('copy').innerHTML=text;
+ $('info').showModal();$('info').scrollTop=0;
+}
+$('close').onclick=()=>$('info').close();
+$('info').onclick=e=>{if(e.target===$('info'))$('info').close()};
+$('help').onclick=()=>modal('Controls','Working with the grid',
+ '<p><b>Inspect.</b> Choose an empty site. Colored pairs block it. Select a pair to isolate its line. The heat map shows the number of blocking pairs, with the easiest sites in gold.</p><p><b>Replay.</b> On the 17-grid, step through the path from 32 points to 34. Drag the slider or pick a move on the chart.</p><p><b>Try it.</b> Select a point to remove it, or an unblocked site to add one. This mode uses its own copy of the selected board.</p><p><b>Keyboard.</b> Focus the grid. Navigate with the arrow keys and choose with Enter. In Replay, the left and right arrows change the move.</p><p><b>Touch.</b> Tap a site to select it. On a large board, press and drag slowly to use the magnifier, or use the keyboard controls.</p>');
+$('how').onclick=()=>modal('About this search','How the proof works',
+ '<p>A legal board has no three points on a single straight line. A maximum is the largest legal set anywhere on the square. A maximal set only means no point can be added directly.</p>'+
+ '<h3>The full-square question</h3><p>Does some maximal set, smaller than a maximum, need a temporary loss of at least three points to reach a maximum? <b>Yes.</b> The 17-grid start has 32 points. For each of its 257 empty sites there are at least three disjoint pairs on lines through it. Before the first new point can enter, one endpoint of each pair must be missing. A 34-move route reaches 34 with a low of 29.</p>'+
+ '<p>The same first-insertion test forces a loss of four on the 57-grid. An exhaustive search of sets of newly added points strengthens it to eight. The longer bounds for 57 and 75 are documented in the companion note. This page checks the direct counts and the 17-grid path.</p>'+
+ '<h3>The 75-grid record</h3><p>With at most two points per row, the upper bound is 150. I verified known 148-point sets and found additional smaller sets independently. The checks here do not decide whether 149 or 150 is achievable.</p>'+
+ '<h3>Sources</h3><ul><li><a href="https://rstation.ai/problems/no_three_in_line/papers/80">Athanor Lab, §10</a> and the <a href="https://rstation.ai/r/no_three_in_line/posts/118">original question</a>.</li><li><a href="https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html">Achim Flammenkamp’s archive</a> provided the published points. The 17-grid start is entry 9 of n16_rot4. Its endpoint is entry 255 of n17_iden rotated 180°. The second maximum is entry 1 of n17_rct4.</li><li><a href="https://rstation.ai/problems/no_three_in_line/papers/102">Paper 102, §§3 and 5</a> may already include submaximum examples of the local blocking condition in its measurements. No priority claim is made. See the <a href="https://github.com/pkim02/no-three-in-line-barriers">checks and attribution</a>.</li><li>The 57-grid start is entry 5,864 of n56_rot4. Its comparison is entry 1 of n57_rct4. The 75-grid examples use n73_rct4, n74_rot4 and n76_rot4, plus two original search outputs.</li><li><a href="https://leapsinbounds.org/constants/no-three-in-line-75/">Record tracker</a> and <a href="https://einsteinarena.com/problems/no-three-in-line-75">EinsteinArena</a>.</li></ul>');
+function verify(set,n){
+ const ids=new Set(set.map(key));
+ if(ids.size!==set.length||!set.every(q=>q.length===2&&q.every(v=>Number.isInteger(v)&&v>=0&&v<n)))throw Error('Invalid coordinates');
+ let count=0;
+ for(let i=2;i<set.length;i++)for(let j=1;j<i;j++)for(let k=0;k<j;k++){
+   count++;if(legalLine(set[i],set[j],set[k]))throw Error('Collinear points found');
+ }
+ return count;
+}
+function checkBoard(k){
+ let {p,n}=data[k],total=verify(p,n),lo=Infinity,empty=0;
+ for(let i=0;i<n*n;i++){
+   const q=[i%n,Math.floor(i/n)];if(present(p,q))continue;
+   const pairs=colPairs(q,p),flat=pairs.flat();
+   if(pairs.length!==bank[k].c[i]||new Set(flat.map(key)).size!==flat.length)throw Error('Blocking counts disagree');
+   lo=Math.min(lo,pairs.length);empty++;
+ }
+ return [p.length,total,empty,lo];
+}
+function checkSteps(){
+ let a=copy(data.s17.p),floor=a.length,total=verify(a,17);
+ for(let [op,x,y] of route){
+   const p=[x,y];
+   if(op==='-'&&present(a,p))a=a.filter(q=>!same(q,p));
+   else if(op==='+'&&!present(a,p))a.push(p);else throw Error('Invalid move');
+   total+=verify(a,17);floor=Math.min(floor,a.length);
+ }
+ if(floor!==29||route.length!==34||a.length!==34||!data.m17.p.every(q=>present(a,q))||bank.s17.lo!==3||data.s17.p.length!==32)throw Error('Path mismatch');
+ return total;
+}
+$('verify').onclick=async()=>{
+ stopRoute();const btn=$('verify'),tag=btn.lastElementChild,txt=tag.textContent,saved=side;
+ btn.disabled=true;tag.textContent='Checking coordinates…';
+ try{
+  let rows='';
+  const active=verify(pts,side),own=mode==='edit',boardCopy=copy(pts);
+  for(const [k,item] of Object.entries(data))if(item.n===saved){
+    await new Promise(r=>setTimeout(r,4));
+    let [size,triples,empty,lo]=checkBoard(k);
+    rows+='<tr><td>'+({s17:'Start',m17:'Endpoint',a17:'Other max.',s57:'Start',m57:'Maximum',s75:'76 crop A',b75:'76 crop B',c75:'74 layout A',d75:'74 layout B',e75:'73 layout',f75:'Search A',g75:'Search B'})[k]+'</td><td>'+size+'</td><td>'+num(triples)+'</td><td>'+num(empty)+'</td><td>'+lo+'</td></tr>';
+  }
+  let extra=saved===17?'<p>The path passed all '+num(checkSteps())+' triple checks across 35 boards, from 32 points through a low of 29 to the maximum of 34. All 257 empty sites at the start have at least three disjoint blocking pairs. A maximum requires a temporary loss of exactly three.</p>':'<p>The table reports the cheapest first insertion for each board. The larger bounds on losses along whole paths require a separate component search, supplied in the research packet.</p>';
+  if(side===saved&&!$('info').open)modal('Computed on this device','Every board passed',
+    '<p>Every triple passed the integer determinant test. Two ways of counting blockers agreed at every empty site. The pairs at each site have distinct endpoints.</p><table><thead><tr><th>Board</th><th>Pts</th><th>Triples</th><th>Empty</th><th>Min.</th></tr></thead><tbody>'+rows+'</tbody></table>'+extra+
+    (own?'<p>Your '+boardCopy.length+'-point board also passed all '+num(active)+' triple checks.</p>':'')+'<p>Min. is the fewest blocking pairs at any empty site on that board.</p>');
+ }catch(e){modal('Geometry check','Something failed','<p>'+e.message+'</p>')}
+ finally{btn.disabled=false;tag.textContent=side===17?'Check the proof':'Check these boards'}
+};
+for(let a of all('a'))a.rel='noopener';
+selectGrid(17);boardSize();
+new ResizeObserver(boardSize).observe(field);
+
+</script></body></html>

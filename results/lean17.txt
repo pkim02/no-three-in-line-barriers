@@ -1,0 +1,1 @@
+'NoThree.Example17.exact_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
