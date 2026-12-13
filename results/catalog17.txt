@@ -1,0 +1,4 @@
+overlap 16 source n17_iden row 255 saved endpoint True
+records 7094 oriented sets 55576
+overlap histogram {0: 571, 1: 2868, 2: 6737, 3: 10268, 4: 11214, 5: 9586, 6: 6675, 7: 4036, 8: 1993, 9: 986, 10: 416, 11: 146, 12: 58, 13: 12, 14: 9, 16: 1}
+PASS catalogue comparison

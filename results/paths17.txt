@@ -1,0 +1,24 @@
+floor 30 walks 0 viable positions 0
+floor 29 walks 4431029760 viable positions 1192
+viable positions by step 1 6 9 4 4 6 3 6 4 6 3 4 2 3 2 3 2 3 5 32 18 51 32 70 32 72 46 94 106 145 203 144 58 12 1
+size ranges 32-32 31-31 30-30 29-29 30-30 29-29 30-30 29-29 30-30 29-29 30-30 29-29 30-30 29-29 30-30 29-29 30-30 29-29 30-30 29-31 30-30 29-31 30-32 29-31 30-30 29-31 30-30 29-31 30-32 29-31 30-32 31-33 32-32 33-33 34-34
+step 12 prefixes 36 suffixes 61169536 through 2202103296 mask 0x2a7b299ddaeae
+step 12 prefixes 144 suffixes 15478656 through 2228926464 mask 0x2a7d295ddaeae
+step 14 prefixes 36 suffixes 45690880 through 1644871680 mask 0x2a7b2b9ddaea6
+step 14 prefixes 180 suffixes 15478656 through 2786158080 mask 0x2a7d299ddaeae
+step 16 prefixes 36 suffixes 30212224 through 1087640064 mask 0x2a7b2b9deaea6
+step 16 prefixes 216 suffixes 15478656 through 3343389696 mask 0x2a7d2b9ddaea6
+times at floor {8: 3575808, 9: 64493568, 10: 380674368, 11: 1045380672, 12: 1491580224, 13: 1092830400, 14: 352494720}
+checkpoints {'AAA': 1087640064, 'AAB': 557231616, 'ABB': 557231616, 'BBB': 2228926464}
+Classes of routes by window length
+width 2 overlap 0 classes 2370 smallest 5760 largest 51228672
+size x frequency [(5760, 1008), (13824, 90), (23040, 168), (25920, 24), (46080, 354), (64512, 96), (110592, 84), (156672, 6), (184320, 84), (271872, 48), (357120, 132), (870912, 48), (1428480, 42), (1523712, 42), (3207168, 48), (31924224, 48), (51228672, 48)]
+width 3 overlap 0 classes 1515 smallest 5760 largest 105535488
+size x frequency [(5760, 504), (11520, 126), (13824, 36), (23040, 56), (25920, 12), (27648, 9), (46080, 214), (51840, 3), (64512, 8), (70272, 56), (72000, 4), (92160, 50), (110592, 32), (129024, 2), (140544, 14), (144000, 1), (156672, 4), (184320, 28), (221184, 8), (271872, 4), (277632, 28), (313344, 1), (357120, 84), (368640, 7), (543744, 1), (555264, 7), (714240, 21), (870912, 4), (922752, 28), (1523712, 28), (1741824, 1), (1845504, 7), (3047424, 7), (3207168, 8), (3220992, 24), (6414336, 2), (6441984, 6), (31981824, 4), (32154624, 4), (32166144, 24), (51585792, 4), (52657152, 4), (52767744, 24), (63963648, 1), (64309248, 1), (64332288, 6), (103171584, 1), (105314304, 1), (105535488, 6)]
+width 4 overlap 0 classes 1 smallest 4431029760 largest 4431029760
+size x frequency [(4431029760, 1)]
+width 4 overlap 28 classes 1 smallest 4431029760 largest 4431029760
+size x frequency [(4431029760, 1)]
+PASS identical size distributions in both directions
+floor 28 walks 92405850743443296 viable positions 47267
+PASS both directions agree at every step

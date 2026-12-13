@@ -24,6 +24,14 @@ The single-site model follows [paper 80](https://rstation.ai/problems/no_three_i
 
 On 13 December 2026 we rechecked the public paper and discussion indexes, the two papers and the relevant discussion threads. Searches of the cached pages, GitHub, arXiv and the wider web covered monotone walks, shortest routes, endpoint components, the exact counts and the first disconnected completable layer. We found no earlier instance of the specific detour or classification. A search cannot certify priority.
 
+## Four billion routes
+
+The [side-17 note](nearest17.md) uses the archived endpoints below. Both configurations and the size of the catalogue are prior work. The earlier version of this repository supplied the 34-move walk. The additional questions concern the nearest goal, the exact enumeration of shortest routes from this particular start and how far one can get by rearranging a few moves at a time.
+
+For the rerouting model see [Gajjar, Jha, Kumar and Lahiri, *Reconfiguring Shortest Paths in Graphs*](https://arxiv.org/abs/2112.07499). For the general algorithmic idea of contracting connected classes see [Bonsma and Paulusma, *Using Contracted Solution Graphs for Solving Reconfiguration Problems*](https://arxiv.org/abs/1509.06357). Neither the general model nor that technique originates here.
+
+On 13 December 2026 we compared the current paper and discussion indexes with the earlier scan, searched the saved public pages for the numerical counts, rerouting and shortest paths, and searched the web and GitHub. We located no earlier calculation of these quantities for the stated endpoints. These searches do not establish priority.
+
 ## Where the coordinates came from
 
 The historical source is [Achim Flammenkamp's no-three-in-line collection](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html). We checked each referenced line of the [configuration files](https://wwwhomes.uni-bielefeld.de/~achim/no3in/download/configurations/) against the CSVs. Entries are numbered starting at **one**. Coordinates start at **zero**. The SHA-256 values in [archive.csv](../results/archive.csv) cover the encoded lines, including the initial symmetry character and excluding line endings.

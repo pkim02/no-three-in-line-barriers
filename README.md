@@ -4,7 +4,7 @@ You have 19 points on a 10 × 10 grid. No three may lie on a straight line. Add 
 
 For exactly **16 of the 690,236** legal 19-point positions, the answer is **no**. They are the rotations and reflections of the two patterns below. A loss of three is necessary and sufficient in each case. On **every smaller square**, a temporary loss of two always suffices to reach a maximum from any legal start.
 
-[Read the illustrated proof](docs/smallest-square.pdf) · [View the proof in Markdown](docs/ten.md) · [Download the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/explore.html) · [Check the Lean theorem](FullSquare10.lean) · [A puzzle about two maximum boards](#the-forced-detour)
+[Read the illustrated proof](docs/smallest-square.pdf) · [View the proof in Markdown](docs/ten.md) · [Download the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/explore.html) · [Check the Lean theorem](FullSquare10.lean) · [A puzzle about two maximum boards](#the-forced-detour) · [Four billion routes](#four-billion-routes)
 
 ![The two 19-point starts, each with the only three extra sites that can be used while keeping at least 17 points.](docs/ten.svg)
 
@@ -89,6 +89,30 @@ The pairs have six different endpoints. In general, if two pairs through an empt
 Consider the **first** insertion of a point outside $S$, however long the preceding walk. Just before it, the board is still a subset of $S$. At least one endpoint of each pair through the new point must be missing. So the board has size at most $32-3=29$.
 
 Conversely, the [34 moves](data/moves17.csv) reach [this 34-point board](data/finish17.csv) without going below 29. Two points in each of 17 rows is the upper bound. The endpoints share 16 points, so at least 16 removals and 18 additions are necessary **between these two endpoints**. The path attains both the required floor and that move count.
+
+## Four billion routes
+
+The endpoint above is the **unique nearest maximum**. An exhaustive search without a catalogue found exactly one maximum sharing at least 16 points with the start. A separate comparison with [Flammenkamp's 55,576 labelled boards](https://wwwhomes.uni-bielefeld.de/~achim/no3in/table.html) agrees. Therefore 34 moves is the shortest distance to **any** maximum.
+
+Keeping at least 29 points, there are **4,431,029,760** shortest routes. At each of steps 12, 14 and 16 they pass through just **two possible boards**. Letting the minimum drop to 28 gives 92,405,850,743,443,296 routes of the same length.
+
+[Read the proof and counts](docs/nearest17.md) · [Save the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/routes17.html) · [Check the counts](paths17.py)
+
+How much can you change a route by rearranging a few moves at a time? Each edit has to leave a legal 34-move route keeping at least 29 points.
+
+| Maximum number of consecutive moves you can reorder | Groups of mutually reachable routes |
+| ---: | ---: |
+| 2 | 2,370 |
+| 3 | 1,515 |
+| 4 | 1 |
+
+Reordering four consecutive moves connects them all. Swapping neighbors also works if the intermediate routes may dip to 28. The first command below checks the counts and the groups from both ends. The last command runs the full search for the nearest maximum.
+
+~~~sh
+python3 -I -S paths17.py
+c++ -std=c++20 -O3 src/nearest17.cpp -o nearest17
+./nearest17 data/start17.csv
+~~~
 
 ## Formal verification on side 17
 
