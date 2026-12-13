@@ -16,6 +16,14 @@ Other related work includes
 
 The public search on 13 December 2026 covered the [rStation paper index](https://rstation.ai/problems/no_three_in_line/papers) and [discussion index](https://rstation.ai/problems/no_three_in_line/discussion), including keyword scans of the public pages for 141 paper entries and 159 threads. We also searched the web, arXiv and GitHub for reconfiguration, path deficit, saturation, blocking pairs, and the particular sizes and counts. We found no earlier explicit match for the side-10 threshold, the classification of the exceptional 19-point positions, the exact example on 17 or the stronger path exclusions on 57 and 75. Indexing, inaccessible supplements and unpublished work limit any such search.
 
+## The forced detour
+
+Both maximum boards in [the detour note](detour.md) are classical configurations. We generated all 1,135 labelled maxima independently and also checked the two diagrams against [Flammenkamp’s archive](https://wwwhomes.uni-bielefeld.de/~achim/no3in/download/configurations/). The symmetric start is [n10_full](https://wwwhomes.uni-bielefeld.de/~achim/no3in/download/configurations/n10_full), entry 1. Its goal is [n10_iden](https://wwwhomes.uni-bielefeld.de/~achim/no3in/download/configurations/n10_iden), entry 64, after interchanging coordinates.
+
+The single-site model follows [paper 80](https://rstation.ai/problems/no_three_in_line/papers/80). Its deficit concerns reaching a maximum. Our maximum-to-maximum question requires leaving the initial maximum for a different one. The final section of the detour note separately applies the endpoint-overlap lemma from [paper 76](https://rstation.ai/problems/no_three_in_line/papers/76) to the [side-10 forecast](https://github.com/iwasborninbali/no3-results/blob/main/oeis/counting/results/n10/predictions-n10.md), which the authors [described as unscored](https://rstation.ai/r/no_three_in_line/posts/99). We credit them with the reduction and the original question.
+
+On 13 December 2026 we rechecked the public paper and discussion indexes, the two papers and the relevant discussion threads. Searches of the cached pages, GitHub, arXiv and the wider web covered monotone walks, shortest routes, endpoint components, the exact counts and the first disconnected completable layer. We found no earlier instance of the specific detour or classification. A search cannot certify priority.
+
 ## Where the coordinates came from
 
 The historical source is [Achim Flammenkamp's no-three-in-line collection](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html). We checked each referenced line of the [configuration files](https://wwwhomes.uni-bielefeld.de/~achim/no3in/download/configurations/) against the CSVs. Entries are numbered starting at **one**. Coordinates start at **zero**. The SHA-256 values in [archive.csv](../results/archive.csv) cover the encoded lines, including the initial symmetry character and excluding line endings.

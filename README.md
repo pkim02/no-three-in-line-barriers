@@ -4,7 +4,7 @@ You have 19 points on a 10 × 10 grid. No three may lie on a straight line. Add 
 
 For exactly **16 of the 690,236** legal 19-point positions, the answer is **no**. They are the rotations and reflections of the two patterns below. A loss of three is necessary and sufficient in each case. On **every smaller square**, a temporary loss of two always suffices to reach a maximum from any legal start.
 
-[Read the illustrated proof](docs/smallest-square.pdf) · [View the proof in Markdown](docs/ten.md) · [Download the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/explore.html) · [Check the Lean theorem](FullSquare10.lean)
+[Read the illustrated proof](docs/smallest-square.pdf) · [View the proof in Markdown](docs/ten.md) · [Download the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/explore.html) · [Check the Lean theorem](FullSquare10.lean) · [A puzzle about two maximum boards](#the-forced-detour)
 
 ![The two 19-point starts, each with the only three extra sites that can be used while keeping at least 17 points.](docs/ten.svg)
 
@@ -28,6 +28,29 @@ lean FullSquare10.lean
 python3 minimality.py
 python3 classify19.py
 ```
+
+## The forced detour
+
+What if you start with **20** and want to reach a **different** optimum? Exactly one of the 1,135 maximum boards on the 10-square forces you to change a site more than once on every escape that keeps at least 17 points. It is the unique maximum unchanged by every rotation and reflection of the square.
+
+[Read the four-page proof](docs/detour.pdf) · [See the argument and data](docs/detour.md) · [Save the interactive replay](https://raw.githubusercontent.com/pkim02/no-three-in-line-barriers/main/detour.html)
+
+Fix the start and goal on page 1. Here is what changes when the minimum number of points you must keep drops by one.
+
+| Minimum kept | Fewest moves | Shortest routes | Sites changed twice on each shortest route |
+| ---: | ---: | ---: | ---: |
+| 17 | 26 | 36 | 3 |
+| 16 | 20 | 1,612,512 | 0 |
+
+At floor 17, **moves 4 through 23 agree across all 36 shortest routes**. You have to remove and replace $(7,8)$ and temporarily use $(9,6)$ and $(7,2)$. Only the order of the first three removals and the order of the last three additions vary. The browser computes the route counts from the two endpoints. You can replay any shortest route by number.
+
+The first check below is a quick standalone test of the fixed pair. The second tests every possible destination. The third checks connectivity for all maxima on sides 2 through 10, including the [full partition at floor 18](docs/detour.md#the-floor-18-partition). It also computes the [completable-set graph](docs/detour.md#a-different-graph-of-completable-positions) from Athanor Lab’s paper 76 for side 10.
+
+~~~sh
+python3 same_target.py
+python3 detour.py
+python3 connections.py
+~~~
 
 ## When even the first insertion costs three
 

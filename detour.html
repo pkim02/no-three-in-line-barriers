@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The forced detour • No three in line</title>
+<meta name="description" content="Compare every shortest path between two optimal 10 by 10 grids, computed in your browser.">
+<style>:root{
+ --ink:#18372f;--text:#213f37;--soft:#536c63;--deep:#0c594d;--green:#176b59;--jade:#cfe9d8;
+ --hot:#c34b2d;--heat:#ed6740;--paper:#f6f5ef;--white:#fffefa;--hair:#d5ddd6;--line:#c2cec5;
+ --sans:"Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --serif:"Iowan Old Style","Charter",Georgia,"Times New Roman",serif;
+ --mono:"SF Mono","Menlo",Consolas,monospace;
+ color:var(--ink);background:var(--paper);font-family:var(--sans);font-synthesis:none;
+ -webkit-font-smoothing:antialiased;line-height:1.5}
+*{box-sizing:border-box}
+body,p,h1,h2,h3{margin:0}
+button,input{color:inherit;font:inherit;cursor:pointer;border:none;background:transparent;border-radius:0;padding:0}
+input[type=text]{cursor:text}
+button,a,input{touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;font-weight:600}
+button:disabled{cursor:default;opacity:.32}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid #1a8670;outline-offset:4px}
+button:active:not(:disabled){transform:translateY(1px)}
+button svg,footer svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;width:19px;height:19px;flex-shrink:0}
+main{max-width:1150px;width:calc(100% - 108px);margin:0 auto}
+nav,footer,.boardbar,.proofbar,.movebar,.chooser,.route,.axis,.reflinks{display:flex;align-items:center;justify-content:space-between}
+nav{height:72px;border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:650;letter-spacing:-.03em}
+.brand svg{width:32px;height:32px;fill:var(--deep)}
+.brand-sub{border-left:1px solid #b5c7bd;padding-left:14px;letter-spacing:0;font:13px var(--mono);color:var(--soft)}
+.open{font-size:14px;min-height:40px}
+.open svg{width:16px}
+header{padding:32px 0 33px;display:flex;gap:30px;justify-content:space-between;align-items:center}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.045em}
+h1{font-size:clamp(48px,5.25vw,76px);letter-spacing:-.051em}
+header p{width:45%;max-width:485px;color:var(--text);font-size:clamp(16px,1.29vw,18px);line-height:1.55;letter-spacing:-.012em}
+.workspace{display:grid;grid-template-columns:minmax(415px,1fr) minmax(370px,.91fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,6.3vw,94px);align-items:start}
+.boardpane{grid-row:1/3;display:grid;align-self:stretch;padding:15px 23px 19px;background:var(--white);border:1px solid var(--hair);border-radius:21px;box-shadow:0 5px 14px #234a3210;position:relative}
+.boardbar{min-height:35px}
+#pointstat{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:520;letter-spacing:-.01em}
+#points{font:600 21px var(--sans);font-variant-numeric:tabular-nums;color:var(--deep)}
+#goal{font-size:14px;font-weight:500;min-height:34px;color:var(--soft)}
+.toggle{position:relative;display:flex;align-items:center;justify-content:flex-start;padding:3px;width:33px;height:20px;border-radius:10px;background:#a9b9b0}
+.toggle:before{display:block;content:"";background:white;border-radius:50%;height:14px;width:14px;transition:transform .2s}
+#goal[aria-checked=true] .toggle{background:var(--green)}
+#goal[aria-checked=true] .toggle:before{transform:translateX(13px)}
+#board{width:100%;display:block;max-height:510px;justify-self:center;align-self:center;overflow:visible;user-select:none}
+#board text,#track text{font-family:var(--mono);font-size:13px;fill:#667d73}
+#track text{font-size:12.5px}
+#board .flash{animation:signal .38s cubic-bezier(.2,.6,.3,1);transform-box:fill-box;transform-origin:center}
+@keyframes signal{0%{transform:scale(.55);opacity:.35}60%{transform:scale(1.12);opacity:1}}
+.legend,.legend span,.transport,.axis,.keys,#status,.proofstats,.row,.row>div,.row button{display:flex;align-items:center}
+.legend{justify-content:center;gap:clamp(17px,2.5vw,38px);color:var(--soft);font-size:13px;margin:1px 0 17px}
+.legend span{gap:7px}
+.legend b{height:12px;width:12px;border-radius:50%}
+.dot{background:var(--deep)}.ring{border:2px solid #84a892}.orange{background:var(--heat)}
+#keygoal[hidden],#keyreuse[hidden]{display:none}
+.transport{gap:9px;justify-content:center;border-top:1px solid #e0e5df;padding-top:16px}
+.square{height:40px;width:40px;flex-shrink:0;border-radius:12px}
+.play{height:43px;background:var(--deep);color:white;min-width:133px;font-size:15px;font-weight:600;border-radius:24px;margin:0 6px}
+.play svg{width:17px}
+.speed{font:600 14px var(--sans);font-variant-numeric:tabular-nums}
+.choice{padding-top:5px}
+.label{color:var(--soft);font-size:12px;letter-spacing:.11em;font-weight:650;text-transform:uppercase;line-height:1.4}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-radius:13px;padding:4px;background:#e4e9e1;gap:4px;margin-top:10px}
+.seg button{border-radius:10px;min-height:44px;font-size:15px;letter-spacing:-.016em;color:var(--soft);font-weight:560}
+.seg button[aria-pressed=true]{background:var(--white);color:var(--deep);box-shadow:0 1.5px 5px #17372f17;font-weight:650}
+.info{display:flex;flex-direction:column;align-self:stretch}
+.summary{margin:27px 0 16px}
+h2{font-size:clamp(34px,3.33vw,47px);line-height:1.13}
+#howmany{color:var(--deep);font-variant-numeric:lining-nums}
+.info.long h2{font-size:clamp(30px,2.75vw,40px)}
+.summary p,.info #extras p,#direct p,article p{color:var(--soft);font-size:16px;line-height:1.51;letter-spacing:-.009em;margin-top:10px}
+.chooser{justify-content:flex-start;gap:11px;font-size:14px}
+.chooser label{font-weight:600}
+.selectbox{display:flex;height:37px;align-items:center;border:1px solid #cad8ce;background:var(--white);border-radius:10px}
+.selectbox input{width:54px;min-width:0;text-align:center;font:14px var(--mono);height:29px;border-radius:4px}
+.long .selectbox input{width:75px}
+.selectbox button{height:35px;width:35px;flex-shrink:0}
+.selectbox button svg{width:15px}
+.current{color:var(--soft);font-variant-numeric:tabular-nums}
+.text{margin-left:auto;font-size:14px;color:var(--deep);min-height:36px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.trace{margin:25px 0 21px;padding:22px 0 21px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.move{font-size:18px;font-weight:600;letter-spacing:-.03em}
+.count{font:13px var(--mono);color:var(--soft)}
+.plot{position:relative;margin:12px 0 3px}
+#track{display:block;width:100%;overflow:visible;user-select:none}
+#seek{position:absolute;z-index:2;top:0;bottom:0;left:4.38%;width:96.1%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.plot:focus-within{outline:2px solid var(--green);border-radius:5px;outline-offset:4px}
+.plot:has(input:focus:not(:focus-visible)){outline:none}
+.axis{font-size:12px;color:var(--soft);margin-left:6.5%;margin-right:1%}
+h3{font-weight:620;font-size:20px;line-height:1.25;letter-spacing:-.028em}
+.info #extras p,#direct p{font-size:14.5px;margin-top:5px}
+#rows{margin-top:11px}
+.row{justify-content:space-between;gap:8px;min-height:43px;border-bottom:1px solid var(--hair);padding:4px 0}
+.row:last-child{border-bottom:none}
+.row>div{gap:12px}
+.coord{font:500 14px var(--mono);letter-spacing:-.03em}
+.coord b{display:block;width:10px;height:10px;background:var(--heat);border-radius:50%}
+.row button{font-weight:500;padding:7px 10px;border-radius:8px;font-size:13px;gap:8px;color:var(--text);background:#eeeee8;min-width:98px;justify-content:space-between}
+.row button strong{font-family:var(--mono);font-weight:500;color:var(--hot)}
+.row button[aria-current=step]{background:#ffe2d2;color:#90331d}
+.row .arr{color:#6d8478;font-size:13px}
+#direct .text{margin-top:12px}
+#direct svg{height:14px;width:14px}
+footer{color:var(--soft);padding:22px 0 28px;font-size:12.5px}
+#status{gap:6px}
+#status svg{width:17px;color:var(--green)}
+.keys{gap:5px}
+kbd{font:11px var(--mono);border:1px solid #c9d4cb;border-bottom-width:2px;border-radius:5px;padding:2px 5px;line-height:1.2}
+kbd:last-of-type{margin-left:8px}
+dialog{max-width:min(565px,calc(100vw - 26px));width:100%;max-height:90dvh;padding:0;border:1px solid var(--hair);background:var(--white);color:var(--ink);border-radius:19px;box-shadow:0 18px 72px #0f282953;overscroll-behavior:contain}
+dialog::backdrop{background:#1130256f;backdrop-filter:blur(3px)}
+.proofbar{position:sticky;top:0;z-index:1;background:var(--white);padding:12px 19px 8px 30px}
+article{padding:3px 30px 30px}
+article h2{font-size:35px}
+article h3{margin-top:21px;font-size:18px}
+article p{font-size:15px;line-height:1.53}
+.proofstats{margin:18px 0;gap:10px}
+.proofstats>div{background:#edf2ed;flex:1;padding:14px 13px;border-radius:10px;font-size:13px;color:var(--soft)}
+.proofstats strong{display:block;font:500 27px/1.3 var(--serif);letter-spacing:-.04em;color:var(--deep)}
+.proofstats span{display:block;font-weight:600;color:var(--ink)}
+article a{font-size:14px;color:var(--green);font-weight:600;text-underline-offset:4px}
+.reflinks{margin-top:23px;gap:13px;flex-wrap:wrap}
+article .note{font-size:13px;padding-top:15px;margin-top:20px;border-top:1px solid var(--hair)}
+#error{padding:25px;color:#a72914;background:#fff3e9}
+@media(hover:hover){.square:hover:not(:disabled){background:#dce8de}.play:hover{background:#16705f}.open:hover,.text:hover{color:var(--hot)}.seg button:hover{color:var(--ink)}.row button:hover{background:#ffe3d6}}
+#mobilecount{display:none}
+@media(min-width:951px) and (max-height:988px){
+  main{max-width:1050px}
+  nav{height:59px}
+  header{padding:20px 0 23px}
+  h1{font-size:56px}header p{font-size:16px;width:46%}
+  .workspace{column-gap:60px}
+  #board{max-height:444px}
+  .boardpane{padding-top:10px;padding-bottom:15px}
+  .summary{margin:21px 0 13px}
+  h2{font-size:39px}.info.long h2{font-size:34px}
+  .seg button{min-height:40px}
+  .summary p{font-size:15px;margin-top:8px}
+  .trace{margin:19px 0 17px;padding:16px 0}
+  .row{min-height:40px}
+  .plot{margin-top:8px}
+  .legend{margin-bottom:13px}
+  .transport{padding-top:12px}
+  footer{padding:15px 0}
+}
+@media(min-width:951px) and (max-height:845px){
+  main{max-width:1028px}
+  nav{height:52px}
+  header{padding:16px 0 19px}
+  h1{font-size:51px}
+  .choice{padding-top:0}
+  .summary{margin:16px 0 11px}
+  .summary p{margin-top:5px}
+  .trace{margin:16px 0 14px;padding:12px 0}
+  .plot{margin:6px 0 1px}
+  #rows{margin-top:6px}
+  .row{min-height:37px;padding:3px 0}
+  .boardpane{padding:10px 21px 14px}
+  #board{max-height:424px}
+  .legend{margin-bottom:11px}
+  .transport{padding-top:11px}
+  footer{padding-top:11px}
+}
+@media(min-width:951px) and (max-height:764px){
+  main{max-width:970px}
+  header{padding:13px 0 16px}
+  h1{font-size:49px}
+  .boardpane{align-self:start}
+  #board{max-height:max(335px,calc(100dvh - 310px))}
+  .summary{margin-top:12px}
+  h2{font-size:34px}
+  .summary p{font-size:14px}
+  .trace{padding:10px 0;margin:13px 0}
+  .seg button{min-height:36px}
+  .minimum{display:none}.seg{margin:0}
+}
+@media(max-width:1100px){
+  main{width:calc(100% - 72px)}
+  .workspace{column-gap:42px}
+  .row>div{gap:8px}
+  .row button{font-size:13px;min-width:91px;padding:7px 8px}
+}
+@media(max-width:950px){
+  main{width:calc(100% - 50px)}
+  .workspace{grid-template-columns:1fr 1fr;column-gap:28px}
+  .boardpane{padding:16px;align-self:start;position:sticky;top:15px}
+  #board{margin:9px 0}
+  .play{min-width:101px}
+  .transport{gap:5px}
+  header{padding:26px 0}
+  header p{font-size:15px;width:46%}
+  h1{font-size:45px}
+  .summary p{font-size:15px}
+  .info.long h2{font-size:28px}
+  .chooser{gap:8px}.chooser label{font-size:13px}
+  .chooser .current{font-size:13px}
+  .long .selectbox input{width:66px;font-size:13px}
+  .row button{min-width:85px;font-size:12px;padding:8px 7px}
+  .row>div{gap:6px}
+  .coord{font-size:13px}
+  .seg button{font-size:14px}
+}
+@media(max-width:760px){
+  main{max-width:530px;width:calc(100% - 32px)}
+  nav{height:55px}
+  .brand{gap:9px;font-size:14px}.brand svg{width:26px;height:26px}
+  .brand-sub{font-size:11px;padding-left:9px}
+  .open{font-size:12px;gap:4px}.open svg{width:14px}
+  header{padding:19px 0 16px;display:block}
+  h1{font-size:clamp(36px,9.3vw,46px)}
+  header p{width:auto;max-width:none;font-size:14px;line-height:1.4;margin-top:7px}
+  .workspace{display:flex;flex-direction:column;gap:15px;align-items:stretch}
+  .choice{order:-1;padding:0}.minimum{display:none}.seg{margin-top:0}
+  .seg button{min-height:38px}
+  .boardpane{position:relative;top:0;order:0;padding:9px 13px 12px;border-radius:16px;align-self:stretch}
+  .boardbar{padding:0 2px}#mobilecount{display:block;font:12px var(--mono);line-height:1.3;text-align:center;letter-spacing:-.04em}
+  #pointstat,#goal{font-size:13px}
+  #points{font-size:19px}
+  #board{margin:1px 0;max-height:46dvh}
+  .legend{margin:6px 0 12px;font-size:12px;gap:20px}
+  .transport{padding-top:10px;justify-content:space-between;gap:0}
+  .play{height:41px;min-width:111px}
+  .info{padding:1px 3px}
+  .summary{margin:3px 0 12px}
+  .summary p{font-size:15px;margin-top:6px}
+  .chooser{gap:9px}
+  .trace{margin:17px 0;padding:17px 0}
+  .plot{margin:8px 0 4px}
+  .axis{font-size:11px}
+  .info #extras p{font-size:14px}
+  .row{min-height:48px}
+  .row button{min-width:91px;font-size:13px;padding:9px 7px}
+  footer{margin-top:17px;padding:17px 3px 23px;border-top:1px solid var(--hair)}
+  .keys{display:none}
+  #status{font-size:12px}
+  .proofbar{padding:8px 10px 8px 18px}article{padding:1px 18px 26px}
+  article h2{font-size:29px}.proofstats>div{padding:10px 9px;font-size:12px}
+  .proofstats strong{font-size:23px}.reflinks{margin-top:18px}
+}
+@media(max-width:380px){
+  .brand-sub,.current{display:none}#mobilecount{font-size:11px;max-width:60px}
+  .workspace{gap:12px}
+  .row button{font-size:12px;min-width:78px;padding:8px 6px}
+  .row>div{gap:5px}.row .arr{font-size:11px}
+  .coord{font-size:12px}.coord b{height:8px;width:8px}
+  .legend{gap:16px;font-size:11px}
+  .play{min-width:86px;margin:0 3px}
+  .transport .square{width:37px}
+  .proofstats{flex-direction:column;align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}}
+@media print{.square,.play,.keys,.open{display:none}.plot input{display:none}.boardpane{position:static}main{width:99%}}
+
+</style>
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="s-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="s-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="s-open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M5 5v14m14-13-10 6 10 6Z"/></symbol>
+<symbol id="s-play" viewBox="0 0 24 24"><path d="m7 5 12 7-12 7Z" fill="currentColor"/></symbol>
+<symbol id="s-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="s-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+<symbol id="s-repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+</defs></svg>
+<main>
+<nav>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 6h30M1 16h30M1 26h30M6 1v30M16 1v30M26 1v30" stroke="currentColor" stroke-width=".65"/><circle cx="6" cy="16" r="4.6"/><circle cx="16" cy="6" r="4.6"/><circle cx="26" cy="26" r="4.6" fill="#db5a3d"/></svg>
+    <span>No three in line</span><span class="brand-sub">10 × 10</span>
+  </div>
+  <button id="open" class="open" aria-haspopup="dialog">How it works <svg><use href="#s-open"/></svg></button>
+</nav>
+<header><h1>The forced detour</h1>
+  <p>Fill the goal rings by adding or removing one point at a time. No three points may lie on a straight line.</p>
+</header>
+<noscript>Enable JavaScript to compute and replay the shortest routes.</noscript>
+<div id="error" role="alert" hidden></div>
+<div class="workspace">
+  <section class="boardpane" aria-label="Walk on the 10 by 10 grid">
+    <div class="boardbar"><div id="pointstat"><strong id="points">20</strong> points</div>
+      <span id="mobilecount" aria-hidden="true"></span><button id="goal" role="switch" aria-checked="true"><span>Show goal</span><span class="toggle"></span></button></div>
+    <svg viewBox="0 0 506 504" id="board" aria-label="Current board with goal sites marked" role="img"></svg>
+    <div class="legend"><span><b class="dot"></b>Point</span><span id="keygoal"><b class="ring"></b>Goal</span><span id="keyreuse"><b class="orange"></b>Used twice</span></div>
+    <div class="transport">
+      <button class="square" id="reset" aria-label="Return to start" title="Return to start (Home)"><svg><use href="#s-home"/></svg></button>
+      <button class="square" id="prev" aria-label="Previous move" title="Previous move (left arrow)"><svg><use href="#s-back"/></svg></button>
+      <button class="play" id="play" title="Play or pause (space)"><svg><use href="#s-play"/></svg><span>Play</span></button>
+      <button class="square" id="next" aria-label="Next move" title="Next move (right arrow)"><svg><use href="#s-next"/></svg></button>
+      <button class="square speed" id="speed" title="Change playback speed" aria-label="Playback speed 1 times">1×</button>
+    </div>
+  </section>
+  <section class="choice" aria-label="Minimum number of points allowed">
+    <div class="label minimum">Minimum points on the board</div>
+    <div class="seg"><button id="keep17" aria-pressed="true">Keep at least 17</button><button id="keep16" aria-pressed="false">Keep at least 16</button></div>
+  </section>
+  <section class="info" aria-label="Route details">
+    <div class="summary"><h2><span id="howmany">36</span> shortest routes</h2>
+      <p id="explain">All 26-move routes agree on moves 4 through 23. Only the order of the first and last three moves can change.</p>
+    </div>
+    <div class="chooser">
+      <label for="pick">Route</label>
+      <div class="selectbox">
+        <button id="earlier" class="square" aria-label="Previous route"><svg><use href="#s-back"/></svg></button>
+        <input id="pick" type="text" inputmode="numeric" value="1" autocomplete="off" spellcheck="false" aria-label="Route number">
+        <button id="later" class="square" aria-label="Next route"><svg><use href="#s-next"/></svg></button>
+      </div>
+      <span class="current" id="rankof">of 36</span>
+      <button id="mix" class="text" aria-label="Try another route">Shuffle</button>
+    </div>
+    <div class="trace">
+      <div class="movebar"><span class="move" id="action" aria-live="polite">Starting board</span><span class="count" id="move">Move 0 of 26</span></div>
+      <div class="plot"><svg id="track" viewBox="0 0 500 117" role="img" aria-label="Number of points after each move"></svg>
+        <input id="seek" type="range" min="0" max="26" value="0" aria-label="Current move" step="1">
+      </div>
+      <div class="axis"><span>Start</span><span>Drag to step through the moves</span><span>Goal</span></div>
+    </div>
+    <div id="extras">
+      <h3>Three squares used twice</h3><p>Jump to either change at a highlighted square.</p>
+      <div id="rows"></div>
+    </div>
+    <div id="direct" hidden><h3>Every move counts</h3><p>These boards differ at 20 squares. With room to drop to 16 points, each shortest route changes exactly those 20 squares, once each.</p><button class="text" id="compare">Compare with the 17-point minimum <svg><use href="#s-next"/></svg></button></div>
+  </section>
+</div>
+<footer><span id="status"><svg><use href="#s-check"/></svg> <span>Computing routes locally…</span></span><span class="keys"><kbd>←</kbd><kbd>→</kbd> Step <kbd>Space</kbd> Play</span></footer>
+</main>
+<dialog id="proof" aria-labelledby="prooftitle">
+  <div class="proofbar"><div class="label">The counting argument</div><button id="close" class="square" aria-label="Close explanation"><svg><use href="#s-close"/></svg></button></div>
+  <article>
+    <h2 id="prooftitle">Why the detour is forced</h2>
+    <p>Each board holds at most 20 points because every row holds at most two. Our start and goal share 10 points. To turn one into the other you must remove 10 points and place 10 more.</p>
+    <div class="proofstats"><div><span>Minimum of 17</span><strong>26 moves</strong>36 shortest routes</div><div><span>Minimum of 16</span><strong>20 moves</strong>1,612,512 shortest routes</div></div>
+    <h3>Where the six extra moves go</h3>
+    <p>Keep at least 17 points and every shortest route takes out (7, 8), then puts it back. It also places two temporary points at (9, 6) and (7, 2), then removes them. Those three reversals cost six moves.</p>
+    <p>The first three removals can be made in any order. So can the last three additions. All 20 moves in between are forced. That gives 6 × 6 = 36 shortest routes between these two boards.</p>
+    <h3>What your browser checked</h3>
+    <p>The program tries every legal single-point move, including moves outside both boards. It keeps all ways to arrive at a position at the earliest step. If the number of squares still differing from the goal exceeds the moves left, it skips that position.</p>
+    <p>With a budget of 26 moves at the higher minimum, this leaves <b id="nodes17"></b> distinct positions. At the lower minimum and a budget of 20, it leaves <b id="nodes16"></b>. Counting paths back from the goal gives the totals above. Choose a route number to replay any of them.</p>
+    <p class="note">This page checks the two specified endpoints. The separate proof also examines routes to all other maximum boards. This is a computer-assisted result awaiting external review.</p>
+    <div class="reflinks"><a href="https://github.com/pkim02/no-three-in-line-barriers/blob/main/same_target.py" target="_blank" rel="noopener noreferrer">Python checker ↗</a><a href="https://github.com/pkim02/no-three-in-line-barriers/blob/main/docs/detour.pdf" target="_blank" rel="noopener noreferrer">Illustrated proof ↗</a></div>
+  </article>
+</dialog>
+<script>'use strict';
+// Every displayed route is computed locally from the two endpoints.
+// One bit per cell, with x + 10*y in [0,99]. No square is excluded.
+const ids=Array.from({length:100},(_,i)=>i), bit=ids.map(i=>1n<<BigInt(i));
+const all=(1n<<100n)-1n;
+const mask=cells=>cells.reduce((a,x)=>a|bit[x],0n);
+const A=mask([4,5,12,17,21,28,33,36,40,49,50,59,63,66,71,78,82,87,94,95]);
+const B=mask([5,7,12,13,25,28,33,39,40,42,50,59,66,68,74,76,81,87,91,94]);
+function requireTrue(test,detail){if(!test)throw Error(detail)}
+function cells(board){return ids.filter(i=>board&bit[i])}
+const cross=ids.map(()=>ids.map(()=>0n));
+function collinear(p,q,r){
+  return (p%10-r%10)*(Math.floor(q/10)-Math.floor(r/10))===
+         (q%10-r%10)*(Math.floor(p/10)-Math.floor(r/10));
+}
+for(let p=2;p<100;p++)for(let q=1;q<p;q++)for(let r=0;r<q;r++){
+  if(collinear(p,q,r)){
+    cross[p][q]|=bit[r];cross[p][r]|=bit[q];cross[q][r]|=bit[p];
+  }
+}
+function freeCells(board){
+  const pts=cells(board);
+  let free=all^board;
+  for(let i=1;i<pts.length&&free;i++){
+    const bans=cross[pts[i]];
+    for(let j=0;j<i;j++)free&=~bans[pts[j]];
+  }
+  return free;
+}
+function legal(board){
+  const p=cells(board);
+  for(let i=2;i<p.length;i++)for(let j=1;j<i;j++)for(let k=0;k<j;k++){
+    if(collinear(p[i],p[j],p[k]))return false;
+  }
+  return true;
+}
+// Keep all arrivals at minimum depth. A different bit from the goal
+// needs at least one remaining move. Dropping prefixes without that
+// much time cannot remove a route of at most 'limit' moves.
+function solve(floor,limit){
+  const start={s:A,n:20,gap:cells(A^B).length,d:0,edges:[],ways:0};
+  const seen=new Map([[A,start]]),levels=[[start]];
+  let d=0;
+  while(d<limit&&!seen.has(B)){
+    const next=[];
+    for(const u of levels[d]){
+      let options=u.n<20?freeCells(u.s):0n;
+      if(u.n>floor)options|=u.s;
+      if(d+2+u.gap>limit)options&=u.s^B;
+      for(const p of cells(options)){
+        const t=u.s^bit[p],n=u.n+(u.s&bit[p]?-1:1);
+        const gap=u.gap+((u.s^B)&bit[p]?-1:1);
+        if(d+1+gap>limit)continue;
+        if(!seen.has(t)){
+          const v={s:t,n,gap,d:d+1,edges:[],ways:0};
+          seen.set(t,v);next.push(v);
+        }
+        const v=seen.get(t);
+        if(v.d===d+1)u.edges.push({p,v});
+      }
+    }
+    levels.push(next);d++;
+  }
+  requireTrue(seen.has(B),'No route found');
+  seen.get(B).ways=1;
+  // Count suffixes in the directed acyclic graph of shortest paths.
+  // Only keep edges that lie on at least one complete path.
+  for(let i=d-1;i>=0;i--)for(const u of levels[i]){
+    u.edges=u.edges.filter(({v})=>v.ways>0);
+    u.ways=u.edges.reduce((a,{v})=>a+v.ways,0);
+    requireTrue(Number.isSafeInteger(u.ways),'Overflow');
+  }
+  const possible=Array.from({length:d},()=>new Set());
+  for(let i=0;i<d;i++)for(const u of levels[i])for(const {p}of u.edges)possible[i].add(p);
+  function route(rank){
+    requireTrue(Number.isSafeInteger(rank)&&rank>=0&&rank<start.ways,'Route index');
+    const boards=[A],moves=[],counts=[20];
+    let u=start;
+    while(u.s!==B){
+      let pick=null;
+      for(const e of u.edges){
+        if(rank<e.v.ways){pick=e;break}
+        rank-=e.v.ways;
+      }
+      requireTrue(pick!==null,'Broken route');
+      moves.push(pick.p);u=pick.v;boards.push(u.s);counts.push(u.n);
+      requireTrue(legal(u.s)&&u.n>=floor,'Illegal board');
+    }
+    return {boards,moves,counts};
+  }
+  return {floor,length:d,total:start.ways,states:seen.size,possible,route};
+}
+function calculate(){
+  requireTrue(legal(A)&&legal(B)&&cells(A).length===20&&cells(B).length===20,'Endpoints');
+  const upper=solve(17,26),lower=solve(16,20);
+  requireTrue(upper.total===36&&upper.length===26&&upper.states===2416,'Floor 17');
+  requireTrue(lower.total===1612512&&lower.length===20&&lower.states===1002,'Floor 16');
+  requireTrue(upper.possible.every((s,i)=>s.size===(i>=3&&i<23?1:3)),'Middle moves');
+  for(let i=0;i<upper.total;i++){
+    const {moves}=upper.route(i);
+    requireTrue(ids.filter(x=>moves.filter(k=>k===x).length>1).join(',')==='27,69,87','Forced sites');
+  }
+  return {17:upper,16:lower};
+}
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id), format=n=>n.toLocaleString('en-US');
+const svgIcon=id=>'<svg aria-hidden="true"><use href="#s-'+id+'"/></svg>';
+const xy=p=>'('+(p%10)+', '+Math.floor(p/10)+')';
+let data,run,path,floor=17,rank=0,step=0,playing=false,job,showGoal=true,focusCell=-1;
+let speed=1;
+const hot='#df5a36',plain='#0d5c50',soft='#cedbd1',muted='#709a86';
+const circle=(x,y,r,attr)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attr+'/>';
+const line=(x,y,u,v,attr)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" '+attr+' fill="none"/>';
+const label=(x,y,t,extra='')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" '+extra+'>'+t+'</text>';
+const X=k=>45+48*k,Y=k=>450-48*k;
+const shared=[87,69,27];
+function board(animate=true){
+  const s=path.boards[step],last=path.moves[step-1],done=step===run.length;
+  let g='<title>Move '+step+' of '+run.length+'. '+path.counts[step]+' points.</title>';
+  for(let k=0;k<10;k++){
+    const pen='stroke="'+(k===0||k===9?'#bdcec4':'#d5dfd8')+'" stroke-width="1.1"';
+    g+=line(X(k),Y(0),X(k),Y(9),pen)+line(X(0),Y(k),X(9),Y(k),pen);
+    g+=label(X(k),482,k)+label(15,Y(k)+4.5,k);
+  }
+  for(let p=0;p<100;p++){
+    const x=X(p%10),y=Y(Math.floor(p/10)),filled=!!(s&bit[p]),target=!!(B&bit[p]);
+    const twice=floor===17&&shared.includes(p);
+    const mark=last===p,pointColor=twice?hot:plain;
+    g+='<g><title>'+xy(p)+(filled?' • occupied':' • empty')+(target?' • goal':'')+(twice?' • toggled twice':'')+'</title>';
+    g+=circle(x,y,1.7,'fill="#9db8a9"');
+    if(showGoal&&target)g+=circle(x,y,16,'fill="#f0f6ee" stroke="'+muted+'" stroke-width="2"');
+    if(twice&&!filled)g+=circle(x,y,11.5,'fill="#fff2e8" stroke="'+hot+'" stroke-width="2.25" stroke-dasharray="4.4 3.1"');
+    if(focusCell===p||mark)g+=circle(x,y,20,'fill="none" stroke="'+(twice?hot:'#1b7966')+'" stroke-width="2.5" '+(focusCell===p?'':'opacity=".8"'));
+    if(mark&&animate)g+='<g class="flash">';
+    if(filled)g+=circle(x,y,11.7,'fill="'+pointColor+'"');
+    if(mark){
+      if(!filled)g+=circle(x,y,9.7,'fill="#fffefa"');
+      g+=line(x-4.8,y,x+4.8,y,'stroke="'+(filled?'white':pointColor)+'" stroke-width="2.4" stroke-linecap="round"');
+      if(filled)g+=line(x,y-4.8,x,y+4.8,'stroke="white" stroke-width="2.4" stroke-linecap="round"');
+    }
+    if(mark&&animate)g+='</g>';
+    g+='</g>';
+  }
+  $('board').innerHTML=g;
+  $('board').setAttribute('aria-label','Move '+step+' of '+run.length+'. Occupied cells '+cells(s).map(xy).join(', '));
+  $('points').textContent=path.counts[step];
+  $('mobilecount').textContent=done?'Goal reached':step+' / '+run.length+(step?'  '+(s&bit[last]?'+':'−')+xy(last).replace(' ',''):' moves');
+  $('goal').setAttribute('aria-checked',showGoal);
+  $('keygoal').hidden=!showGoal;
+  $('keyreuse').hidden=floor===16;
+  $('prev').disabled=step===0;$('reset').disabled=step===0;
+  $('next').disabled=done;
+  $('move').textContent='Move '+step+' of '+run.length;
+  $('action').textContent=done?'Goal reached':step===0?'Starting board':((s&bit[last]?'Add ':'Remove ')+xy(last));
+  $('action').style.color=floor===17&&shared.includes(last)?'#b44126':'';
+  $('seek').max=run.length;$('seek').value=step;
+  $('seek').setAttribute('aria-valuetext',$('move').textContent+' • '+$('action').textContent);
+  const play=playing?'pause':done?'repeat':'play';
+  $('play').innerHTML=svgIcon(play)+'<span>'+(playing?'Pause':done?'Replay':'Play')+'</span>';
+  document.querySelectorAll('#rows button').forEach(el=>{
+    if(Number(el.dataset.to)===step)el.setAttribute('aria-current','step');
+    else el.removeAttribute('aria-current');
+  });
+  drawPlot();
+}
+function drawPlot(){
+  const X=i=>33+i*(459/run.length),Y=k=>11+(20-k)*23;
+  let g='<title>After each move, the number of points is '+path.counts.join(', ')+'</title>';
+  for(let n=16;n<=20;++n){
+    g+=label(10,Y(n)+4,n);
+    g+=line(33,Y(n),492,Y(n),'stroke="'+(n===floor?'#7b9d8d':'#d7dfd7')+'" stroke-width="'+(n===floor?1.55:1)+'" '+(n===floor?'stroke-dasharray="5 4"':''));
+  }
+  const nodes=path.counts.map((c,i)=>X(i)+','+Y(c));
+  g+='<polyline points="'+nodes.join(' ')+'" stroke="#9cb9aa" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  if(step>0)g+='<polyline points="'+nodes.slice(0,step+1).join(' ')+'" stroke="'+plain+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  g+=line(X(step),3,X(step),111,'stroke="#397363" stroke-width="1.25"');
+  for(let i=0;i<path.counts.length;++i){
+    const x=X(i),y=Y(path.counts[i]),isHot=floor===17&&shared.includes(path.moves[i-1]);
+    const c=isHot?hot:i<=step?plain:'#8aaa9d';
+    if(i===step)g+=circle(x,y,8,'fill="#fffefa" stroke="'+c+'" stroke-width="2.2"');
+    g+=circle(x,y,i===step||isHot?4.5:2.55,'fill="'+c+'"');
+  }
+  $('track').innerHTML=g;
+}
+function repeated(){
+  let rows='';
+  for(const p of shared){
+    const times=path.moves.map((v,i)=>v===p?i+1:0).filter(Boolean);
+    const when=k=>{
+      const name=path.boards[k]&bit[p]?'Add':'Remove';
+      return '<button data-to="'+k+'" data-id="'+p+'" aria-label="Move '+k+', '+name.toLowerCase()+' '+xy(p)+'"><strong>'+k+'</strong>'+name+'</button>';
+    };
+    rows+='<div class="row"><div class="coord"><b></b>'+xy(p)+'</div><div>'+when(times[0])+'<span class="arr">→</span>'+when(times[1])+'</div></div>';
+  }
+  $('rows').innerHTML=rows;
+  for(const el of $('rows').querySelectorAll('button')){
+    el.onclick=()=>{focusCell=-1;go(+el.dataset.to);if(innerWidth<=760&&$('board').getBoundingClientRect().top<0)$('board').scrollIntoView({block:'center'})};
+    el.onpointerenter=e=>{if(e.pointerType==='mouse'&&!playing){focusCell=+el.dataset.id;board(false)}};
+    el.onpointerleave=()=>{if(focusCell>=0){focusCell=-1;board(false)}};
+  }
+}
+function configure(n,which=0){
+  stop();focusCell=-1;floor=n;
+  run=data[n];rank=(which%run.total+run.total)%run.total;
+  const at17=floor===17;
+  path=run.route(rank);step=0;
+  $('keep17').setAttribute('aria-pressed',at17);$('keep16').setAttribute('aria-pressed',!at17);
+  $('pick').value=rank+1;$('rankof').textContent='of '+format(run.total);
+  $('pick').setAttribute('aria-label','Route number from 1 to '+format(run.total));
+  $('howmany').textContent=format(run.total);
+  $('explain').textContent=at17?'All 26-move routes agree on moves 4 through 23. Only the order of the first and last three moves can change.':'Allowing one fewer point cuts the shortest route from 26 moves to 20. The start and goal stay the same.';
+  document.querySelector('.info').classList.toggle('long',!at17);
+  $('direct').hidden=at17;$('extras').hidden=!at17;
+  if(at17)repeated();else $('rows').replaceChildren();
+  board();
+}
+function stop(){clearTimeout(job);playing=false}
+function go(i){stop();step=Math.max(0,Math.min(run.length,i));board()}
+function beat(){
+  if(!playing)return;
+  if(step<run.length)step++;
+  if(step===run.length)stop();
+  board();
+  if(playing)job=setTimeout(beat,730/speed);
+}
+function play(){
+  if(playing){stop();board(false);return}
+  if(step===run.length)step=0;
+  playing=true;focusCell=-1;board(false);
+  job=setTimeout(beat,280/speed);
+}
+function changeRank(){
+  const raw=$('pick').value.replace(/[ ,]/g,'');
+  let value=Number(raw);
+  if(!Number.isInteger(value)||value<1||!raw||value>run.total){$('pick').value=rank+1;return}
+  if(value!==rank+1)configure(floor,value-1);
+  else $('pick').value=rank+1;
+}
+function ready(){
+  data=calculate();configure(17);
+  $('nodes17').textContent=format(data[17].states);$('nodes16').textContent=format(data[16].states);
+  $('status').lastElementChild.textContent='Both route counts verified in this browser';
+  $('keep17').onclick=()=>{if(floor!==17)configure(17)};
+  $('keep16').onclick=()=>{if(floor!==16)configure(16)};
+  $('compare').onclick=()=>{configure(17);$('keep17').focus()};
+  $('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);
+  $('reset').onclick=()=>go(0);$('play').onclick=play;
+  $('goal').onclick=()=>{showGoal=!showGoal;board(false)};
+  $('speed').onclick=()=>{
+    speed=speed===1 ? 2 : speed===2 ? 0.5 : 1;
+    $('speed').textContent=speed+'×';
+    $('speed').setAttribute('aria-label','Playback speed '+speed+' times');
+    if(playing){clearTimeout(job);job=setTimeout(beat,730/speed)}
+  };
+  $('seek').oninput=()=>go(+$('seek').value);
+  $('earlier').onclick=()=>configure(floor,rank-1);$('later').onclick=()=>configure(floor,rank+1);
+  $('pick').onchange=changeRank;$('pick').onfocus=()=>$('pick').select();
+  $('pick').onkeydown=e=>{
+    if(e.key==='Enter'){e.preventDefault();changeRank();$('pick').blur()}
+    if(e.key==='Escape'){$('pick').value=rank+1;$('pick').blur()}
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();configure(floor,rank+(e.key==='ArrowUp'?1:-1))}
+  };
+  $('mix').onclick=()=>configure(floor,rank+1+Math.floor(Math.random()*(run.total-1)));
+  $('open').onclick=()=>{stop();board(false);$('proof').showModal();$('proof').scrollTop=0};
+  $('close').onclick=()=>$('proof').close();
+  $('proof').onclick=e=>{
+    if(e.target===$('proof')){let r=$('proof').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('proof').close()}
+  };
+  document.addEventListener('keydown',e=>{
+    if($('proof').open||e.metaKey||e.altKey||e.ctrlKey||e.target.matches('input,textarea,select'))return;
+    if(e.key==='ArrowRight'){e.preventDefault();go(step+1)}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(step-1)}
+    if(e.key==='Home'){e.preventDefault();go(0)}
+    if(e.key==='End'){e.preventDefault();go(run.length)}
+    if(e.code==='Space'&&!e.target.matches('button,a')){e.preventDefault();play()}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();board(false)}});
+}
+try{ready()}catch(e){
+  stop();$('error').hidden=false;
+  $('error').textContent='The route calculation could not be verified. Please use a current browser or run same_target.py.';
+  $('status').textContent='Local check failed';throw e;
+}
+</script></body></html>

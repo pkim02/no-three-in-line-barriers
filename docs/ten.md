@@ -96,6 +96,8 @@ As a cross-check, the 22,700 nonmaximal positions are exactly the 20 single-poin
 
 After removing the orbits of A and B, the move verifier checks 83,481 maximal representatives. It confirms 2,450 size gains and 81,031 strict ascents, comprising 346,402 individual moves. Neither exceptional orbit can occur as the endpoint of such an ascent from a different position. Reversing the path would give a different reachable 19-point position at floor 17, contrary to the component counts. The finite induction therefore applies to the remaining size-19 positions. Each of A and B has eight distinct orientations, and the two orbits are disjoint. This proves Theorem 2.
 
+The [floor-18 search](detour.md#the-floor-18-partition) refines this classification. The exact labelled counts at deficits 0, 1, 2 and 3 are 22,700, 184,876, 482,644 and 16 respectively.
+
 ## Reproduction and scope
 
 From the repository root, run the following offline with Python 3.10+, Lean 4.36.0, and a recent 64-bit Clang or GCC with C++20 and 128-bit integers.
